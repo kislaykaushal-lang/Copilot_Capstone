@@ -35,6 +35,10 @@ Convert Jira User Stories into unambiguous, testable requirements without invent
 
 ## Constraints
 
+- Before analysis, require the caller to confirm the ticket branch and verified base under
+  the **Branch-First Checkpoint** in `.github/copilot-instructions.md`. This read-only
+  agent cannot create branches; if confirmation is missing, return to the orchestrator
+  without starting requirements work.
 - Jira is the source of truth.
 - Never alter Jira.
 - Only use board `EPAM-CAPSTONE-PJ-KK` (`422507`) and project `EPMCDMETST`.

@@ -12,9 +12,14 @@ commit, push, create a PR, or merge.
 
 ## Starting or Resuming
 
-1. Ask for the Jira story key if it was not supplied. Verify that it belongs to board
-   `EPAM-CAPSTONE-PJ-KK` (`422507`) and project `EPMCDMETST` using the Jira board
-   integration. Stop if membership or access cannot be verified.
+1. Ask for the Jira story key if it was not supplied. Before retrieving requirements or
+   changing ticket artifacts, complete the **Branch-First Checkpoint** in
+   `.github/copilot-instructions.md`: safely create/switch to `feature/<JIRA-STORY-KEY>`
+   from the verified base, or resume the verified existing ticket branch. Confirm the
+   active branch and base in the main chat. Stop if this checkpoint cannot be completed.
+   Then verify that the story belongs to board `EPAM-CAPSTONE-PJ-KK` (`422507`) and project
+   `EPMCDMETST` using the Jira board integration. Stop if membership or access cannot be
+   verified.
 2. Read the current requirements, architecture, design review, implementation plan,
    and relevant review and verification reports. Identify the story key and approval
    state of each artifact; do not assume old approvals apply to a different story.
@@ -83,6 +88,7 @@ blocker and stop; do not claim that delegation, tests, or approvals occurred.
   artifact, including the story key, stage, scope or task ID, decision, and date.
   Never invent an approver or decision. A draft, a handoff, or silence is not approval.
 - On resumption, recheck the recorded decision and whether the artifact or its
-  prerequisites changed since approval. If uncertain, ask for renewed approval.
+  prerequisites changed since approval. Reverify that the active branch is the ticket's
+  branch before continuing. If uncertain, ask for renewed approval.
 - Report blockers and actual outcomes. Do not continue past a rejected, missing, or
   ambiguous approval, including in an unattended session.

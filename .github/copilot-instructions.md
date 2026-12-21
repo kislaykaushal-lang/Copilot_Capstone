@@ -22,6 +22,9 @@
 
 ## Workflow and Human Approval
 
+Before requirements analysis or any ticket-specific edits, complete the branch-first
+checkpoint below.
+
 1. Analyze and document requirements.
 2. Design the architecture and diagrams.
 3. Independently review the design.
@@ -34,6 +37,27 @@
 Do not begin production implementation until requirements, architecture, design review,
 and implementation planning are approved. Do not commit, push, merge, or create a PR
 without explicit approval.
+
+## Branch-First Checkpoint
+
+- When a Jira story key is supplied, first create and switch to
+  `feature/<JIRA-STORY-KEY>` before retrieving requirements or starting later SDLC stages.
+  Use the supplied key, not a ticket from a previous conversation.
+- Inspect the current branch, working tree, remotes, and base branch first. Use the agreed
+  base branch; if none is agreed, use the remote's verified default branch. Stop for
+  clarification if the base cannot be established or the repository has no commits.
+- Create a new ticket branch from the verified, up-to-date base, not from another ticket's
+  branch. Never force-reset an existing branch or overwrite local work.
+- If the ticket branch already exists, verify its ticket and base, then switch to or resume
+  it rather than recreating it. If it exists only remotely, check it out as a tracking branch.
+- Do not carry unrelated uncommitted changes into a ticket branch. Stop and ask how to
+  preserve them; never automatically stash, discard, commit, or move them.
+- Verify the active branch with `git branch --show-current` and report the branch and base
+  before proceeding. If branch creation or checkout fails, stop; do not continue on
+  `main`, `master`, or another ticket's branch.
+- Branch creation is a local preparation step, not approval of requirements,
+  implementation, commits, pushes, or PR creation. Jira board verification and all human
+  approval gates still apply.
 
 ## Engineering Rules
 
