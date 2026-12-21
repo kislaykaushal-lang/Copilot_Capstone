@@ -1,0 +1,101 @@
+[
+  {
+    "name": "Aurora Wireless Headphones",
+    "description": "Over-ear Bluetooth headphones with noise cancellation and long battery life.",
+    "category": "Electronics",
+    "brand": "SoundWave",
+    "price": 4999.00,
+    "rating": 4.6,
+    "availability": "In Stock"
+  },
+  {
+    "name": "Pulse Fitness Tracker",
+    "description": "A lightweight activity band that tracks steps, sleep, and heart rate.",
+    "category": "Electronics",
+    "brand": "FitPlus",
+    "price": 2499.50,
+    "rating": 4.2,
+    "availability": "In Stock"
+  },
+  {
+    "name": "Everyday Cotton T-Shirt",
+    "description": "Soft, breathable crew-neck cotton t-shirt for daily wear.",
+    "category": "Clothing",
+    "brand": "Northstar",
+    "price": 799.00,
+    "rating": 4.1,
+    "availability": "In Stock"
+  },
+  {
+    "name": "Classic Denim Jeans",
+    "description": "Straight-fit denim jeans made for comfortable everyday use.",
+    "category": "Clothing",
+    "brand": "Urban Thread",
+    "price": 1899.00,
+    "rating": 4.3,
+    "availability": "Out of Stock"
+  },
+  {
+    "name": "BrewMate Coffee Maker",
+    "description": "Compact drip coffee maker with a reusable filter and warming plate.",
+    "category": "Home & Kitchen",
+    "brand": "HomeCraft",
+    "price": 3299.00,
+    "rating": 4.4,
+    "availability": "In Stock"
+  },
+  {
+    "name": "Stainless Steel Water Bottle",
+    "description": "Insulated reusable bottle that keeps drinks cold or hot on the go.",
+    "category": "Home & Kitchen",
+    "brand": "TrailWorks",
+    "price": 999.00,
+    "rating": 4.5,
+    "availability": "In Stock"
+  },
+  {
+    "name": "The Quiet Planet",
+    "description": "An illustrated nature and science book for curious readers.",
+    "category": "Books",
+    "brand": "Maple Press",
+    "price": 599.00,
+    "rating": 4.7,
+    "availability": "Out of Stock"
+  },
+  {
+    "name": "Canvas Everyday Backpack",
+    "description": "A durable daypack with a padded laptop sleeve and multiple pockets.",
+    "category": "Accessories",
+    "brand": "TrailWorks",
+    "price": 2199.00,
+    "rating": 4.0,
+    "availability": "In Stock"
+  },
+  {
+    "name": "Ceramic Plant Pot Set",
+    "description": "Set of three glazed ceramic planters for indoor herbs and small plants.",
+    "category": "Home & Kitchen",
+    "brand": "HomeCraft",
+    "price": 1199.00,
+    "rating": 4.3,
+    "availability": "In Stock"
+  },
+  {
+    "name": "Wireless Ergonomic Mouse",
+    "description": "Rechargeable wireless mouse with an ergonomic shape for everyday work.",
+    "category": "Electronics",
+    "brand": "Keyline",
+    "price": 1499.00,
+    "rating": 4.2,
+    "availability": "Out of Stock"
+  },
+  {
+    "name": "Travel Journal",
+    "description": "A hard-cover ruled journal with an elastic closure and ribbon marker.",
+    "category": "Stationery",
+    "brand": "Maple Press",
+    "price": 349.00,
+    "rating": 4.1,
+    "availability": "In Stock"
+  }
+]

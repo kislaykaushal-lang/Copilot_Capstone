@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shopsmart-product-discovery"
+version = "0.1.0"
+description = "ShopSmart e-commerce product discovery"
+dependencies = [
+    "Flask",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest",
+    "playwright",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"shop_smart.data" = ["products.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
