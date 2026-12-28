@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Copilot SDLC current execution snapshot",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "execution_id",
+    "project_name",
+    "overall_workflow_status",
+    "current_orchestrator_status",
+    "agents",
+    "completed_tasks",
+    "pending_tasks",
+    "failed_tasks",
+    "blocked_tasks",
+    "tool_invocations",
+    "artifacts",
+    "validation_results",
+    "recovery",
+    "last_updated"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "execution_id": {"type": ["string", "null"]},
+    "project_name": {"type": "string"},
+    "current_workflow_stage": {"type": ["string", "null"]},
+    "overall_workflow_status": {
+      "enum": ["IDLE", "RUNNING", "PAUSED", "COMPLETED", "FAILED", "BLOCKED"]
+    },
+    "current_active_task": {"type": ["string", "null"]},
+    "current_orchestrator_status": {
+      "enum": ["CREATED", "QUEUED", "RUNNING", "WAITING", "COMPLETED", "FAILED", "BLOCKED", "RETRYING", "RECOVERING", "CANCELLED", "SKIPPED"]
+    },
+    "agents": {"type": "object"},
+    "completed_tasks": {"type": "array"},
+    "pending_tasks": {"type": "array"},
+    "failed_tasks": {"type": "array"},
+    "blocked_tasks": {"type": "array"},
+    "current_execution_checkpoint": {"type": ["string", "null"]},
+    "last_successful_checkpoint": {"type": ["string", "null"]},
+    "retry_count": {"type": "integer", "minimum": 0},
+    "tool_invocations": {"type": "array"},
+    "artifacts": {"type": "object"},
+    "validation_results": {"type": "array"},
+    "recovery": {"type": "object"},
+    "last_updated": {"type": "string"}
+  }
+}

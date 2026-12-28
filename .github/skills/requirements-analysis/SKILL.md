@@ -20,7 +20,7 @@ Use after a Jira issue key or requirement source is identified.
 - Jira summary and description
 - Acceptance criteria
 - Comments, linked issues, dependencies, and relevant attachments
-- `.github/instructions/requirements.instructions.md`
+- `.github/copilot-instructions.md` (Requirements Instructions)
 
 ## Workflow
 

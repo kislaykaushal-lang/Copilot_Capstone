@@ -59,3 +59,6 @@ Until hooks are available, validate controls manually:
 - No hook runner or event syntax was verified.
 - Human approval remains mandatory.
 - Hook behavior must not replace repository tests or code review.
+- Persistent state is supported by `scripts/sdlc_state.py`, but automatic lifecycle hooks,
+  cross-session concurrency, and process restart are not. Those require a separately verified
+  runner or hook implementation.

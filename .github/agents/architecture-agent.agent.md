@@ -26,7 +26,7 @@ Translate approved requirements into a minimal, implementable architecture.
 ## Inputs
 
 - `docs/requirements.md`
-- `.github/instructions/architecture.instructions.md`
+- `.github/copilot-instructions.md` (Architecture Instructions)
 - `.github/skills/architecture-design/SKILL.md`
 
 ## Outputs

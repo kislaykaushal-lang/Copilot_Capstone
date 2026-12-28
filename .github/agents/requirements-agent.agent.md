@@ -26,7 +26,7 @@ Convert Jira User Stories into unambiguous, testable requirements without invent
 ## Inputs
 
 - Jira issue key
-- `.github/instructions/requirements.instructions.md`
+- `.github/copilot-instructions.md` (Requirements Instructions)
 - `.github/skills/requirements-analysis/SKILL.md`
 
 ## Outputs
