@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Copilot SDLC execution history",
+  "type": "object",
+  "required": ["schema_version", "project_name", "executions"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "project_name": {"type": "string"},
+    "executions": {"type": "array"}
+  }
+}

@@ -18,7 +18,7 @@ Use after requirements and clarifications are approved.
 ## Required Inputs
 
 - `docs/requirements.md`
-- `.github/instructions/architecture.instructions.md`
+- `.github/copilot-instructions.md` (Architecture Instructions)
 
 ## Workflow
 
