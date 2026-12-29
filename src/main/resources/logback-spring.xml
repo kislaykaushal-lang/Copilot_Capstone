@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Console logging with redaction (NFR-02). Levels can still be set with logging.level.*. -->
+<configuration>
+    <conversionRule conversionWord="redactedMsg"
+                    class="com.epam.elms.common.logging.RedactingMessageConverter"/>
+    <conversionRule conversionWord="safeThrowable"
+                    class="com.epam.elms.common.logging.MessageOmittingThrowableConverter"/>
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [%thread] %logger{39} : %redactedMsg%n%safeThrowable</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- These print bound values or raw database error text, which carries no label to mask. -->
+    <logger name="org.hibernate.orm.jdbc.batch" level="OFF"/>
+    <logger name="org.hibernate.orm.jdbc.bind" level="OFF"/>
+    <logger name="org.hibernate.orm.jdbc.extract" level="OFF"/>
+    <logger name="org.hibernate.orm.jdbc.error" level="OFF"/>
+    <logger name="org.hibernate.orm.jdbc.warn" level="OFF"/>
+    <!-- At DEBUG this prints exception messages, which can quote the request body. -->
+    <logger name="org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver"
+            level="INFO"/>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>

@@ -1,0 +1,10 @@
+# Replaces src/main/resources/application.yml on the test classpath.
+spring:
+  application:
+    name: elms
+  datasource:
+    url: jdbc:h2:mem:elms-test;DB_CLOSE_DELAY=-1
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop

@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: elms
+  datasource:
+    # In-memory H2: data does not survive a restart. No credentials are configured here.
+    url: ${ELMS_DB_URL:jdbc:h2:mem:elms;DB_CLOSE_DELAY=-1}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+
+elms:
+  # Single organization time zone; used by the shared Clock for all date boundaries.
+  time-zone: ${ELMS_TIME_ZONE:UTC}
