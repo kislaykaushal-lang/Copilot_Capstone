@@ -1,48 +1,54 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Copilot SDLC current execution snapshot",
+  "title": "Copilot SDLC audit log",
   "type": "object",
-  "required": [
-    "schema_version",
-    "execution_id",
-    "project_name",
-    "overall_workflow_status",
-    "current_orchestrator_status",
-    "agents",
-    "completed_tasks",
-    "pending_tasks",
-    "failed_tasks",
-    "blocked_tasks",
-    "tool_invocations",
-    "artifacts",
-    "validation_results",
-    "recovery",
-    "last_updated"
-  ],
+  "required": ["schema_version", "project_name", "runs"],
   "properties": {
-    "schema_version": {"const": "1.0"},
-    "execution_id": {"type": ["string", "null"]},
+    "schema_version": {"const": "2.0"},
     "project_name": {"type": "string"},
-    "current_workflow_stage": {"type": ["string", "null"]},
-    "overall_workflow_status": {
-      "enum": ["IDLE", "RUNNING", "PAUSED", "COMPLETED", "FAILED", "BLOCKED"]
-    },
-    "current_active_task": {"type": ["string", "null"]},
-    "current_orchestrator_status": {
-      "enum": ["CREATED", "QUEUED", "RUNNING", "WAITING", "COMPLETED", "FAILED", "BLOCKED", "RETRYING", "RECOVERING", "CANCELLED", "SKIPPED"]
-    },
-    "agents": {"type": "object"},
-    "completed_tasks": {"type": "array"},
-    "pending_tasks": {"type": "array"},
-    "failed_tasks": {"type": "array"},
-    "blocked_tasks": {"type": "array"},
-    "current_execution_checkpoint": {"type": ["string", "null"]},
-    "last_successful_checkpoint": {"type": ["string", "null"]},
-    "retry_count": {"type": "integer", "minimum": 0},
-    "tool_invocations": {"type": "array"},
-    "artifacts": {"type": "object"},
-    "validation_results": {"type": "array"},
-    "recovery": {"type": "object"},
-    "last_updated": {"type": "string"}
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["run_id", "title", "branch", "started_at", "status", "stopped_at", "reason", "events"],
+        "properties": {
+          "run_id": {"type": "string"},
+          "title": {"type": "string"},
+          "branch": {"type": ["string", "null"]},
+          "started_at": {"type": "string"},
+          "status": {
+            "enum": ["In progress", "Waiting for approval", "Retry pending", "Permission required", "Stopped", "Completed"]
+          },
+          "stopped_at": {"type": ["string", "null"]},
+          "reason": {"type": ["string", "null"]},
+          "next_step": {"type": "string"},
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["time", "type", "stage", "task", "who", "result", "comment"],
+              "properties": {
+                "time": {"type": "string"},
+                "type": {"enum": ["agent", "approval", "run", "command", "resolution"]},
+                "stage": {
+                  "enum": ["requirements", "architecture", "design-review", "plan", "implementation", "code-review", "verification", "pr", null]
+                },
+                "task": {"type": ["string", "null"]},
+                "who": {"type": ["string", "null"]},
+                "result": {
+                  "enum": ["started", "completed", "failed", "blocked", "pending", "approved", "rejected", "changes-requested", "stopped", "resumed", "resolved"]
+                },
+                "comment": {"type": "string"},
+                "error_type": {
+                  "enum": ["network", "timeout", "rate-limit", "service-unavailable", "agent-failure", "permission", "authentication", "invalid-input", "invalid-output", "validation", "file-access", "other"]
+                },
+                "attempt": {"type": "integer", "minimum": 1},
+                "backfilled": {"type": "boolean"}
+              }
+            }
+          }
+        }
+      }
+    }
   }
 }

@@ -1,5 +1,7 @@
 ---
+name: 05-implement-task
 description: Implement one approved implementation-plan task
+disable-model-invocation: true
 ---
 1. Select only a task whose status is approved and dependencies are complete.
 2. Read applicable instructions, architecture, requirements, and task details.
@@ -9,5 +11,5 @@ description: Implement one approved implementation-plan task
 6. Add or update focused tests.
 7. Run relevant tests and report actual output.
 8. Update task status in `docs/impl-plan.md` only after validation.
-9. Do not modify Jira, commit, push, merge, or create a PR without approval.
+9. Do not modify Confluence, commit, push, merge, or create a PR without approval.
 

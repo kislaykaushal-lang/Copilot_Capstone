@@ -1,5 +1,7 @@
 ---
+name: 02-architecture
 description: Design architecture and diagrams from approved requirements
+disable-model-invocation: true
 ---
 1. Read `docs/requirements.md` and the approved clarification record.
 2. Recommend a technology stack only if justified by repository constraints and requirements.

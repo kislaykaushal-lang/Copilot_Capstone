@@ -1,5 +1,7 @@
 ---
-description: Prepare, create, and verify the final pull request after review and explicit approval
+name: 08-create-pr
+description: "Prepare, create, and verify the final pull request after review and explicit approval"
+disable-model-invocation: true
 ---
 1. Inspect the Git diff, commit history, source and target branches, verification report,
    code-review report, requirements, and changelog.
@@ -16,8 +18,8 @@ description: Prepare, create, and verify the final pull request after review and
 4. Update root `CHANGELOG.md` from actual delivered behavior, preserving history under
    Unreleased and including known verified PR links. Follow the shared changelog policy.
 5. Save a complete PR description in `docs/pr-description.md`.
-6. Verify any Jira reference belongs to board `EPAM-CAPSTONE-PJ-KK` (`422507`) and
-   project `EPMCDMETST`.
+6. Reference the Confluence requirement page ID and version recorded in
+   `docs/requirements.md`.
 7. Follow `.github/agents/pr-agent.agent.md` for the final publishing checkpoint. Present
    the final diff scope, commit, remote, head/base branches, and PR metadata. Require
    one explicit human decision approving the PR document and authorizing commit, push, and
