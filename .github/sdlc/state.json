@@ -7,9 +7,9 @@
       "title": "Employee Leave Management System",
       "branch": "feature/EPMCDMETST-81236",
       "started_at": "2026-12-28",
-      "status": "In progress",
-      "stopped_at": null,
-      "reason": null,
+      "status": "Stopped",
+      "stopped_at": "Pull request",
+      "reason": "PR #3 is open for review and not merged; T-03 to T-15 not started",
       "events": [
         {
           "time": "2026-12-28",
@@ -357,9 +357,36 @@
           "who": "main-session",
           "result": "started",
           "comment": "Publishing from the main chat: gh is not installed and pr-agent has no GitHub tool"
+        },
+        {
+          "time": "2026-12-29T16:41:31+05:30",
+          "type": "approval",
+          "stage": "pr",
+          "task": null,
+          "who": "Kislay Kaushal",
+          "result": "approved",
+          "comment": "publish: add orchestrator skill references to PR #3, set the approved title and description, and stay on the feature branch"
+        },
+        {
+          "time": "2026-12-29T16:41:31+05:30",
+          "type": "agent",
+          "stage": "pr",
+          "task": null,
+          "who": "main-session",
+          "result": "completed",
+          "comment": "PR #3 open (https://github.com/kislaykaushal-lang/Copilot_Capstone/pull/3), main <- feature/EPMCDMETST-81236, verified at head 130b6e0. Follow-up commit adds the PR link and references all eight skills in the orchestrator."
+        },
+        {
+          "time": "2026-12-29T16:41:31+05:30",
+          "type": "run",
+          "stage": "pr",
+          "task": null,
+          "who": null,
+          "result": "stopped",
+          "comment": "PR #3 is open for review and not merged; T-03 to T-15 not started"
         }
       ],
-      "next_step": "main-session was started for Pull request and has no result yet. Check what it produced, then record completed or failed."
+      "next_step": "Ask the user whether to continue, then record `resume`."
     }
   ]
 }

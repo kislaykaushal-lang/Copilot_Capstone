@@ -4,8 +4,10 @@ Generated from `.github/sdlc/state.json` after every change. Do not edit it by h
 
 ## Employee Leave Management System (ELMS-2026-12-28)
 
-- **Status:** In progress
-- **Next step:** main-session was started for Pull request and has no result yet. Check what it produced, then record completed or failed.
+- **Status:** Stopped
+- **Held up at:** Pull request
+- **Reason:** PR #3 is open for review and not merged; T-03 to T-15 not started
+- **Next step:** Ask the user whether to continue, then record `resume`.
 - **Branch:** feature/EPMCDMETST-81236
 - **Started:** 2026-12-28
 
@@ -21,7 +23,7 @@ Generated from `.github/sdlc/state.json` after every change. Do not edit it by h
 | Implementation | T-02 | completed (implementation-agent) | approved | Kislay Kaushal | Approved in chat form. Selected error format: Spring Problem Details (RFC 9457) plus error code. Approved scope includes status codes 400/401/403/404/409/422/500 and adding the web starter to pom.xml. |
 | Code review | - | completed (code-review-agent) | approved | Kislay Kaushal | approved |
 | Verification | - | completed (verification-agent) | - | - | - |
-| Pull request | - | started (main-session) | approved | Kislay Kaushal | approved. Commit, push, and open the PR, plus a follow-up commit with the PR link and final audit entry; public repository acknowledged. |
+| Pull request | - | completed (main-session) | approved | Kislay Kaushal | publish: add orchestrator skill references to PR #3, set the approved title and description, and stay on the feature branch |
 
 ### Approvals
 
@@ -41,6 +43,7 @@ Generated from `.github/sdlc/state.json` after every change. Do not edit it by h
 | 2026-12-29 16:00 | Code review | - | approved | Kislay Kaushal | approved |
 | 2026-12-29 16:18 | Pull request | - | pending | - | Approve commit, push, and PR for T-01, T-02, and the workflow changes |
 | 2026-12-29 16:19 | Pull request | - | approved | Kislay Kaushal | approved. Commit, push, and open the PR, plus a follow-up commit with the PR link and final audit entry; public repository acknowledged. |
+| 2026-12-29 16:41 | Pull request | - | approved | Kislay Kaushal | publish: add orchestrator skill references to PR #3, set the approved title and description, and stay on the feature branch |
 
 ### Agents run
 
@@ -68,6 +71,7 @@ Generated from `.github/sdlc/state.json` after every change. Do not edit it by h
 | 2026-12-29 16:00 | Verification | - | verification-agent | started | - |
 | 2026-12-29 16:02 | Verification | - | verification-agent | completed | PASS after fixes: mvn -B clean verify 109 tests, 0 failures, 96.67% line coverage; GET // returns 400 |
 | 2026-12-29 16:19 | Pull request | - | main-session | started | Publishing from the main chat: gh is not installed and pr-agent has no GitHub tool |
+| 2026-12-29 16:41 | Pull request | - | main-session | completed | PR #3 open (https://github.com/kislaykaushal-lang/Copilot_Capstone/pull/3), main <- feature/EPMCDMETST-81236, verified at head 130b6e0. Follow-up commit adds the PR link and references all eight skills in the orchestrator. |
 
 ### Errors, rejections, and stops
 
@@ -78,6 +82,7 @@ Generated from `.github/sdlc/state.json` after every change. Do not edit it by h
 | 2026-12-28 (backfilled) | Design review | - | design-review-agent failed | network | 1 | Agent routing service unavailable (network error) | Resolved |
 | 2026-12-28 (backfilled) | Implementation | T-01 | implementation-agent failed | network | 1 | Agent routing service unavailable (network error) | Resolved |
 | 2026-12-29 15:54 | Code review | - | Kislay Kaushal changes-requested | - | - | M1 was reproduced in verification (GET // returns 500). Fix M1 and M3 now; this replaces the earlier accept-as-is for these two findings. | Resolved |
+| 2026-12-29 16:41 | Pull request | - | run stopped | - | - | PR #3 is open for review and not merged; T-03 to T-15 not started | Open |
 
 ### Fixes and permissions granted
 

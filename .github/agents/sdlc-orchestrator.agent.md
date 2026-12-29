@@ -153,8 +153,8 @@ diffs, or commits.
    use `.github/skills/02-architecture/SKILL.md` and prepare `docs/architecture.md`.
    Present decisions and alternatives; wait for explicit architecture approval.
 3. **Design review:** After architecture approval, delegate an independent review to
-   `design-review-agent`; prepare `docs/design-review.md`. Present findings and
-   recommendations. Do not change architecture to address findings without approval.
+   `design-review-agent`; use `.github/skills/03-design-review/SKILL.md` and prepare
+   `docs/design-review.md`. Present findings and recommendations. Do not change architecture to address findings without approval.
    Wait for explicit design-review approval.
 4. **Plan:** After design-review approval, delegate planning to `implementation-agent`;
    use `.github/skills/04-implementation-plan/SKILL.md` and prepare
@@ -162,22 +162,22 @@ diffs, or commits.
    wait for explicit plan approval.
 5. **Implementation:** Select one dependency-ready task. Explain its scope, files,
    tests, and risks; wait for explicit approval of that task before delegating edits
-   to `implementation-agent`. Request actual validation results and a plan-status
-   update. Stop on failure or an unresolved dependency. Repeat with a separate
+   to `implementation-agent`; use `.github/skills/05-implement-task/SKILL.md`. Request
+   actual validation results and a plan-status update. Stop on failure or an unresolved dependency. Repeat with a separate
    approval for each task.
 6. **Code review:** After implementation, delegate an independent review to
-   `code-review-agent`; prepare `docs/code-review-report.md`. Present actionable
-   findings and ask for approval before making fixes. Obtain and record human approval
+   `code-review-agent`; use `.github/skills/06-code-review/SKILL.md` and prepare
+   `docs/code-review-report.md`. Present actionable findings and ask for approval before making fixes. Obtain and record human approval
    of the reviewed changes after findings are resolved or explicitly accepted.
 7. **Verification:** After approved review findings are resolved or explicitly
-   accepted, delegate checks to `verification-agent`; prepare
-   `docs/verification-report.md` with actual commands, results, and requirements
+   accepted, delegate checks to `verification-agent`; use
+   `.github/skills/07-verify/SKILL.md` and prepare `docs/verification-report.md` with actual commands, results, and requirements
    coverage. Do not claim an unrun or failing check passed. If tests must be added or
    changed, obtain task approval and use an agent with edit access.
 8. **PR creation (final checkpoint):** After reviewer approval, passing verification,
    and explicit approval to prepare a PR,
-   delegate to `pr-agent`; prepare `docs/pr-description.md` and update
-   root `CHANGELOG.md` from verified evidence. Present the final scope, commit, repository,
+   delegate to `pr-agent`; use `.github/skills/08-create-pr/SKILL.md`, prepare
+   `docs/pr-description.md`, and update root `CHANGELOG.md` from verified evidence. Present the final scope, commit, repository,
    source/target branches, and PR metadata in the main chat. Ask for one combined decision
    that approves the PR document and explicitly authorizes commit, push, and PR creation
    for that scope. Once all are approved, pass the recorded decisions to `pr-agent` and
