@@ -7,9 +7,9 @@
       "title": "Employee Leave Management System",
       "branch": "feature/EPMCDMETST-81236",
       "started_at": "2026-12-28",
-      "status": "Stopped",
-      "stopped_at": "Pull request",
-      "reason": "PR #3 is open for review and not merged; T-03 to T-15 not started",
+      "status": "In progress",
+      "stopped_at": null,
+      "reason": null,
       "events": [
         {
           "time": "2026-12-28",
@@ -384,9 +384,18 @@
           "who": null,
           "result": "stopped",
           "comment": "PR #3 is open for review and not merged; T-03 to T-15 not started"
+        },
+        {
+          "time": "2026-12-31T14:42:41+05:30",
+          "type": "run",
+          "stage": "pr",
+          "task": null,
+          "who": null,
+          "result": "resumed",
+          "comment": ""
         }
       ],
-      "next_step": "Ask the user whether to continue, then record `resume`."
+      "next_step": "Every stage is done; record `complete`."
     }
   ]
 }

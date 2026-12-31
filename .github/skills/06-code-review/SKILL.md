@@ -1,7 +1,7 @@
 ---
 name: 06-code-review
 description: Produce a structured code review report
-disable-model-invocation: true
+model: inherit
 ---
 1. Review changed source and test files against requirements and architecture.
 2. Cover correctness, security, secret exposure, input validation, error handling,

@@ -1,6 +1,9 @@
 ---
+name: Verification Agent
 description: Execute tests and verify requirement coverage
 tools: ['read', 'search', 'execute']
+model: inherit
+stage: verification
 handoffs:
   - label: Return to orchestrator
     agent: SDLC Orchestrator

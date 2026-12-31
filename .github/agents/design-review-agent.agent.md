@@ -1,6 +1,9 @@
 ---
+name: Design Review Agent
 description: Independently review approved architecture for risk and requirement coverage
-tools: ['read', 'search']
+tools: ['read', 'search', 'edit']
+model: inherit
+stage: design-review
 handoffs:
   - label: Return to orchestrator
     agent: SDLC Orchestrator

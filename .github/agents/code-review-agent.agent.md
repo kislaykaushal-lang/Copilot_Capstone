@@ -1,6 +1,9 @@
 ---
+name: Code Review Agent
 description: Perform structured implementation code review
 tools: ['read', 'search']
+model: inherit
+stage: code-review
 handoffs:
   - label: Return to orchestrator
     agent: SDLC Orchestrator

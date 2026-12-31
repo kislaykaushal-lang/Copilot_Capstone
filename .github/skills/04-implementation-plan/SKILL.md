@@ -1,7 +1,7 @@
 ---
 name: 04-implementation-plan
 description: Create dependency-ordered implementation tasks
-disable-model-invocation: true
+model: inherit
 ---
 1. Read approved `docs/requirements.md`, `docs/architecture.md`, and
    `docs/design-review.md`.

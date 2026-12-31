@@ -1,6 +1,9 @@
 ---
+name: Pull Request Agent
 description: Prepare, create, and verify a PR after review, verification, and explicit approval
 tools: ['read', 'search', 'edit', 'execute']
+model: inherit
+stage: pr
 ---
 
 # Pull Request Agent

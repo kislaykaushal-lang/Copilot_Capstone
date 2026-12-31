@@ -1,7 +1,7 @@
 ---
 name: 05-implement-task
 description: Implement one approved implementation-plan task
-disable-model-invocation: true
+model: inherit
 ---
 1. Select only a task whose status is approved and dependencies are complete.
 2. Read applicable instructions, architecture, requirements, and task details.

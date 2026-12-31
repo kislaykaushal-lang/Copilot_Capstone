@@ -1,10 +1,10 @@
 {
   "mcpServers": {
     "github": {
-      "type": "http",
-      "url": "https://api.githubcopilot.com/mcp/",
-      "tools": ["*"]
-    },
+  		"type": "http",
+ 	 	"url": "https://api.githubcopilot.com/mcp/",
+  		"tools": ["*"]
+	},
     "kb_confluence": {
       "type": "stdio",
       "command": "uvx",
