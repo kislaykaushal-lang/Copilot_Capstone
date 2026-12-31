@@ -1,7 +1,7 @@
 ---
 name: 07-verify
 description: Run verification and report actual evidence
-disable-model-invocation: true
+model: inherit
 ---
 1. Identify configured test, build, lint, and type-check commands.
 2. Generate or update unit and integration tests for in-scope behavior.

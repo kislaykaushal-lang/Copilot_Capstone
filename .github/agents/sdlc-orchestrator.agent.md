@@ -1,6 +1,7 @@
 ---
 name: SDLC Orchestrator
 description: Coordinate the Confluence-to-PR workflow with specialist agents and human approvals
+model: inherit
 ---
 
 # SDLC Orchestrator
@@ -92,6 +93,18 @@ approval, then `dispatch`. Give parallel agents distinct task IDs. Reconcile par
 before advancing; a failed specialist must not discard successful work from another
 specialist.
 
+**Default worked example - build and test together, every task:** dispatch
+`implementation-agent` on the approved task and `test-agent`
+(`.github/agents/test-agent.agent.md`, `.github/skills/continuous-testing/SKILL.md`) on
+`<task>-tests` at the same time, because production code and its tests are disjoint file
+scope. `implementation-agent` announces each small increment as it plans to build it;
+`test-agent` tests that increment as it lands and reruns every earlier test for the same
+task in the same pass, so a regression is caught immediately instead of at the end. This is
+the default pairing for every implementation task, not a special case - it is how this
+workflow keeps testing and retesting happening alongside the build rather than only after
+it. Reconcile both before code review; stop on a failing or skipped increment instead of
+letting either specialist carry it forward.
+
 ## Failure and Recovery
 
 The rules live in `error_handling/`: `errors.py` lists every transient and permission error
@@ -160,11 +173,16 @@ diffs, or commits.
    use `.github/skills/04-implementation-plan/SKILL.md` and prepare
    `docs/impl-plan.md`. Present dependencies, affected files, tests, and blockers;
    wait for explicit plan approval.
-5. **Implementation:** Select one dependency-ready task. Explain its scope, files,
-   tests, and risks; wait for explicit approval of that task before delegating edits
-   to `implementation-agent`; use `.github/skills/05-implement-task/SKILL.md`. Request
-   actual validation results and a plan-status update. Stop on failure or an unresolved dependency. Repeat with a separate
-   approval for each task.
+5. **Implementation:** Select one dependency-ready task. Explain its scope, files, tests,
+   and risks, broken into small increments; wait for explicit approval of that task before
+   delegating edits to `implementation-agent`; use `.github/skills/05-implement-task/SKILL.md`.
+   For every approved task, dispatch `implementation-agent` on the task and `test-agent`
+   (`.github/skills/continuous-testing/SKILL.md`) on `<task>-tests` together: production code
+   and its tests are disjoint file scope, and `test-agent` tests and reruns earlier tests
+   increment by increment as `implementation-agent` lands each one, instead of waiting for
+   the whole task. Request actual validation results and a plan-status update. Stop on a
+   failing or skipped increment or an unresolved dependency. Repeat with a separate approval
+   for each task.
 6. **Code review:** After implementation, delegate an independent review to
    `code-review-agent`; use `.github/skills/06-code-review/SKILL.md` and prepare
    `docs/code-review-report.md`. Present actionable findings and ask for approval before making fixes. Obtain and record human approval

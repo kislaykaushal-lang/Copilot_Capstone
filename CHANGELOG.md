@@ -30,6 +30,17 @@ Create dated/versioned release sections only when a release actually occurs.
   ([PR #1](https://github.com/kislaykaushal-lang/Copilot_Capstone/pull/1)).
 - Root-level changelog as the shared record of notable changes and their related PRs
   (local changes; publication pending).
+- `test-agent`, dispatched alongside `implementation-agent` on every approved implementation
+  task under its own task ID (`<task>-tests`): tests each increment as it lands and reruns
+  earlier tests in the same pass, so testing happens with the build instead of only after it
+  (local changes; publication pending).
+- Consistent agent frontmatter across every specialist (`name`, `model: inherit`, and a
+  `stage` matching `scripts/sdlc_state.py`'s own `FLOW` keys), and a plain-language explainer
+  page, `docs/relay-and-fork.html`, describing the orchestrator's sequential stages and the
+  implementation/test parallel pairing (local changes; publication pending).
+- Custom entry points for checking status, resuming, and reworking: `/sdlc-status`,
+  `/sdlc-resume`, and `/sdlc-rework` for Claude Code (`.claude/commands/`) and the equivalent
+  prompt files for Copilot Chat (`.github/prompts/`) (local changes; publication pending).
 
 ### Changed
 
@@ -40,6 +51,16 @@ Create dated/versioned release sections only when a release actually occurs.
   verification, and explicit publication approvals (local changes; publication pending).
 - Required safe return to `main` after PR verification and a fresh ticket branch from
   up-to-date `main` for each new story; implementation on `main` is prohibited
+  (local changes; publication pending).
+- Implementation agent now builds each task in small, announced increments instead of
+  implementing the whole task before any test is written
+  (local changes; publication pending).
+
+### Fixed
+
+- `scripts/sdlc_state.py` type-safety issues found by `mypy` (dict key/value type
+  inference on mixed-type dictionaries, and two provably-non-null values mypy couldn't
+  narrow) with explicit annotations and assertions instead of a `# type: ignore`
   (local changes; publication pending).
 
 ### Removed

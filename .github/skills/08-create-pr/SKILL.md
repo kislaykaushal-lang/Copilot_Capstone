@@ -1,7 +1,7 @@
 ---
 name: 08-create-pr
 description: "Prepare, create, and verify the final pull request after review and explicit approval"
-disable-model-invocation: true
+model: inherit
 ---
 1. Inspect the Git diff, commit history, source and target branches, verification report,
    code-review report, requirements, and changelog.

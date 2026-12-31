@@ -1,6 +1,9 @@
 ---
+name: Architecture Agent
 description: Convert approved requirements into a component architecture and diagrams
-tools: ['read', 'search']
+tools: ['read', 'search', 'edit']
+model: inherit
+stage: architecture
 handoffs:
   - label: Return to orchestrator
     agent: SDLC Orchestrator

@@ -1,6 +1,9 @@
 ---
+name: Requirements Agent
 description: Analyze Confluence requirements and produce traceable, testable requirements
 tools: ['read', 'search']
+model: inherit
+stage: requirements
 handoffs:
   - label: Return to orchestrator
     agent: SDLC Orchestrator

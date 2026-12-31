@@ -4,10 +4,8 @@ Generated from `.github/sdlc/state.json` after every change. Do not edit it by h
 
 ## Employee Leave Management System (ELMS-2026-12-28)
 
-- **Status:** Stopped
-- **Held up at:** Pull request
-- **Reason:** PR #3 is open for review and not merged; T-03 to T-15 not started
-- **Next step:** Ask the user whether to continue, then record `resume`.
+- **Status:** In progress
+- **Next step:** Every stage is done; record `complete`.
 - **Branch:** feature/EPMCDMETST-81236
 - **Started:** 2026-12-28
 
@@ -82,7 +80,7 @@ Generated from `.github/sdlc/state.json` after every change. Do not edit it by h
 | 2026-12-28 (backfilled) | Design review | - | design-review-agent failed | network | 1 | Agent routing service unavailable (network error) | Resolved |
 | 2026-12-28 (backfilled) | Implementation | T-01 | implementation-agent failed | network | 1 | Agent routing service unavailable (network error) | Resolved |
 | 2026-12-29 15:54 | Code review | - | Kislay Kaushal changes-requested | - | - | M1 was reproduced in verification (GET // returns 500). Fix M1 and M3 now; this replaces the earlier accept-as-is for these two findings. | Resolved |
-| 2026-12-29 16:41 | Pull request | - | run stopped | - | - | PR #3 is open for review and not merged; T-03 to T-15 not started | Open |
+| 2026-12-29 16:41 | Pull request | - | run stopped | - | - | PR #3 is open for review and not merged; T-03 to T-15 not started | Resolved |
 
 ### Fixes and permissions granted
 

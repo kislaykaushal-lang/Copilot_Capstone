@@ -1,7 +1,7 @@
 ---
 name: 01-requirements
 description: Read a Confluence requirement page and create a testable requirements artifact
-disable-model-invocation: true
+model: inherit
 ---
 1. Before retrieving requirements or editing documents, complete the **Branch-First
    Checkpoint** in `.github/copilot-instructions.md`. Create/switch to

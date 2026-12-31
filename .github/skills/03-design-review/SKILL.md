@@ -1,7 +1,7 @@
 ---
 name: 03-design-review
 description: Independently review architecture against requirements
-disable-model-invocation: true
+model: inherit
 ---
 1. Review `docs/requirements.md` and `docs/architecture.md`.
 2. Assess requirement coverage, correctness, security, scalability, maintainability,

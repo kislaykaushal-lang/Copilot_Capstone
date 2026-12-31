@@ -87,7 +87,7 @@ def _key(event: Event) -> Tuple[Optional[str], Optional[str]]:
 
 def open_problems(events: List[Event]) -> List[Event]:
     """Return failures and rejections that nothing later has resolved."""
-    problems = {}
+    problems: Dict[Tuple[Any, ...], Event] = {}
     for event in events:
         key = _key(event)
         if event["type"] == "agent":
@@ -135,7 +135,7 @@ def place(event: Event) -> str:
 
 
 def _place(stage: Optional[str], task: Optional[str]) -> str:
-    label = STAGES.get(stage, "Not specified")
+    label = STAGES.get(stage, "Not specified") if stage else "Not specified"
     return "{} {}".format(label, task) if task else label
 
 
@@ -380,7 +380,7 @@ def _when(event: Event) -> str:
 
 
 def _stage_rows(events: List[Event]) -> List[List[Any]]:
-    rows = []
+    rows: List[List[Any]] = []
     for stage, label in STAGES.items():
         in_stage = [
             event
@@ -586,7 +586,7 @@ class SdlcStateStore:
         state = self.load()
         if any(run["run_id"] == run_id for run in state["runs"]):
             raise ValueError("Run ID already exists.")
-        run = {
+        run: Dict[str, Any] = {
             "run_id": run_id,
             "title": title or run_id,
             "branch": branch,
@@ -645,6 +645,7 @@ class SdlcStateStore:
         if event_type == "run" and stage is None and events:
             stage, task = events[-1]["stage"], events[-1]["task"]
         if result == "started" and not time:
+            assert stage is not None  # "started" only occurs for "agent", validated above
             blocker = start_blocker(events, stage, task)
             if blocker:
                 raise ValueError("Cannot start: {}".format(blocker))
@@ -654,7 +655,7 @@ class SdlcStateStore:
         if event_type == "resolution" and not same_step:
             raise ValueError("There is no open error to resolve at that step.")
 
-        event = {
+        event: Event = {
             "time": time or now(),
             "type": event_type,
             "stage": stage,
@@ -703,7 +704,7 @@ def run_with_retry(
     if not runs or runs[-1]["status"] == "Completed":
         raise ValueError("No active run; start one first.")
     label = redact(label or " ".join(os.path.basename(part) for part in command[:2]))
-    event = {"stage": stage, "task": task, "who": label, "run_id": run_id}
+    event: Dict[str, Any] = {"stage": stage, "task": task, "who": label, "run_id": run_id}
 
     def succeeded() -> None:
         store.record("command", "completed", **event)
@@ -813,6 +814,7 @@ def main(argv: Optional[List[str]] = None) -> None:
                 "resume": ("run", "resumed"),
                 "complete": ("run", "completed"),
             }.get(command, (command, getattr(arguments, "result", None)))
+            assert result is not None  # "agent"/"approval" always supply --result/--decision
             who = getattr(arguments, "who", None)
             if command == "dispatch":
                 who = who or FLOW[arguments.stage][0]

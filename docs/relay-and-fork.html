@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Relay and Fork</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#F3F5F0;
+  --surface:#FFFFFF;
+  --surface-2:#EAEEE6;
+  --ink:#181C1A;
+  --muted:#59635C;
+  --line:#D7DCD1;
+  --accent:#2E5AAC;
+  --accent-2:#B9801F;
+  --good:#2C7A52;
+  --warn:#AE4A30;
+  --term-bg:#13171A;
+  --term-ink:#E7EAE5;
+  --term-muted:#8CA093;
+  --term-accent:#E2B35E;
+  --radius:10px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141A; --surface:#161C22; --surface-2:#1C242B;
+    --ink:#E9EDEE; --muted:#95A4A9; --line:#2B333A;
+    --accent:#86ABF2; --accent-2:#E8BE73; --good:#72CC9A; --warn:#E6896A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141A; --surface:#161C22; --surface-2:#1C242B;
+  --ink:#E9EDEE; --muted:#95A4A9; --line:#2B333A;
+  --accent:#86ABF2; --accent-2:#E8BE73; --good:#72CC9A; --warn:#E6896A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
+  line-height:1.6;
+}
+.page{
+  max-width:900px;
+  margin-inline:auto;
+  padding-inline:20px;
+  padding-block:44px 72px;
+}
+h1,h2,h3{
+  font-family:'Fraunces',Georgia,serif;
+  font-weight:600;
+  text-wrap:balance;
+  line-height:1.15;
+  margin:0;
+}
+h1{font-size:clamp(2rem,5vw,2.9rem); font-weight:700;}
+h2{font-size:clamp(1.3rem,3vw,1.6rem); margin-bottom:.6em;}
+p{margin:0 0 1em 0; max-width:65ch;}
+.eyebrow{
+  font-family:'IBM Plex Mono',ui-monospace,monospace;
+  font-size:.78rem;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:.9em;
+}
+.sub{color:var(--muted); font-size:1.05rem; max-width:62ch;}
+section{margin-top:3.1em;}
+section > p:last-child{margin-bottom:0;}
+
+.legend{
+  display:flex; flex-wrap:wrap; gap:10px 22px;
+  margin-top:1.6em;
+  font-size:.85rem; color:var(--muted);
+}
+.legend span{display:inline-flex; align-items:center; gap:7px;}
+.swatch{width:20px; height:3px; border-radius:2px; flex:none;}
+.swatch.seq{background:var(--accent);}
+.swatch.par{background:var(--accent-2); border-top:2px dashed var(--accent-2); height:0;}
+.swatch.ok{background:var(--good);}
+.swatch.stop{background:var(--warn);}
+
+.roster{
+  display:grid; grid-template-columns:1fr; gap:0;
+  border-top:1px solid var(--line);
+}
+.roster .row{
+  display:grid; grid-template-columns:180px 1fr;
+  gap:18px;
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+}
+.roster .row.special{
+  background:linear-gradient(90deg, color-mix(in srgb, var(--accent-2) 10%, transparent), transparent);
+  border-left:3px solid var(--accent-2);
+  padding-left:12px;
+  margin-left:-15px;
+}
+.roster dt{font-weight:600; font-size:.95rem;}
+.roster dd{margin:0; color:var(--muted); font-size:.95rem;}
+@media (max-width:560px){
+  .roster .row{grid-template-columns:1fr; gap:4px;}
+}
+
+figure{margin:1.6em 0 0 0;}
+.fig-wrap{
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--surface);
+  padding:14px 6px;
+}
+.fig-wrap svg{display:block; min-width:640px; width:100%; height:auto;}
+figcaption{
+  margin-top:.7em;
+  font-size:.88rem;
+  color:var(--muted);
+  max-width:65ch;
+}
+.diagram-label{font-size:12.5px; font-family:'IBM Plex Sans',sans-serif;}
+.diagram-label.small{font-size:11px;}
+.diagram-mono{font-family:'IBM Plex Mono',monospace; font-size:11px;}
+
+.term{
+  background:var(--term-bg);
+  color:var(--term-ink);
+  border-radius:var(--radius);
+  padding:18px 18px 20px;
+  margin-top:1.4em;
+  overflow-x:auto;
+}
+.term .bar{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.74rem;
+  color:var(--term-muted);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+.term pre{
+  margin:0;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.82rem;
+  white-space:pre;
+  tab-size:2;
+}
+.term .cmt{color:var(--term-muted);}
+.term .cmd{color:var(--term-ink);}
+.term .flag{color:var(--term-accent);}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:.92rem;
+  margin-top:1.4em;
+}
+caption{text-align:left; caption-side:top; margin-bottom:.6em; color:var(--muted); font-size:.85rem;}
+th,td{
+  text-align:left;
+  padding:10px 12px;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+}
+th{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.74rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-weight:500;
+}
+tr.highlight td{background:color-mix(in srgb, var(--accent-2) 9%, transparent);}
+tr.highlight td:first-child{border-left:3px solid var(--accent-2); padding-left:9px;}
+.table-wrap{overflow-x:auto;}
+.chip{
+  display:inline-block;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.72rem;
+  padding:2px 7px;
+  border-radius:5px;
+  background:var(--surface-2);
+  color:var(--muted);
+}
+
+.takeaways{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px 24px;
+  margin-top:1.4em;
+}
+.takeaways ol{margin:0; padding-left:1.3em;}
+.takeaways li{margin-bottom:.7em;}
+.takeaways li:last-child{margin-bottom:0;}
+
+footer{
+  margin-top:4em;
+  padding-top:1.4em;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:.82rem;
+}
+footer code{
+  font-family:'IBM Plex Mono',monospace;
+  background:var(--surface-2);
+  padding:1px 5px;
+  border-radius:4px;
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+<header>
+  <div class="eyebrow">How this project builds software</div>
+  <h1>Relay and Fork</h1>
+  <p class="sub">This project doesn't have one worker doing every job. It has a coordinator that calls in one narrow specialist at a time, in a fixed order, and a human who has to wave each one through before the next starts. Inside one stage — Implementation — it also runs two specialists side by side: every task pairs a builder with a tester, the way feature work and testing run together in an agile team instead of in two separate phases. This page explains all of it in plain language.</p>
+  <div class="legend">
+    <span><i class="swatch seq"></i>Sequential — one at a time</span>
+    <span><i class="swatch par"></i>Runs in parallel</span>
+    <span><i class="swatch ok"></i>Approved / continue</span>
+    <span><i class="swatch stop"></i>Stops for a human</span>
+  </div>
+</header>
+
+<main>
+
+<section id="short-version">
+  <h2>The short version</h2>
+  <p>Picture a relay race with an inspector standing at every handoff point. The coordinator never runs a leg itself — it calls in one specialist, hands them a tight briefing (what's been decided so far, what's already been built, what went wrong here last time), waits for them to finish, writes the result into a logbook, and only then decides who runs next.</p>
+  <p>For seven of the eight legs of that race, exactly one specialist runs at a time, and nobody starts the next leg until a named human has explicitly said yes. The eighth leg, Implementation, runs differently on purpose: every task pairs a builder with a tester who work at the same time, the way a feature and its tests grow together on an agile team instead of in two separate phases. Both have to check in before the race continues.</p>
+</section>
+
+<section id="specialists">
+  <h2>Who are the "specialists", really?</h2>
+  <p>Each one is really just a job description with a leash on it, not a person who remembers anything else that happened. Before it starts, it's handed a one-page brief and nothing more. It does its one job and stops. It's only given the tools that job needs: a reviewer can read code but can't touch it; the one who writes a feature can only start once a human has approved that exact piece of work; only one specialist, right at the very end, is ever trusted to publish anything. That's the whole safety model — a mistake in one narrow job can't spill into another, because nobody has more reach than their job requires.</p>
+  <dl class="roster">
+    <div class="row"><dt>Requirements Agent</dt><dd>Reads the requirement page and writes down exactly what's being asked for — nothing invented, nothing extra.</dd></div>
+    <div class="row"><dt>Architecture Agent</dt><dd>Turns approved requirements into a plan for how the pieces fit together.</dd></div>
+    <div class="row"><dt>Design Review Agent</dt><dd>Checks that plan independently, before anyone builds anything from it.</dd></div>
+    <div class="row"><dt>Implementation Agent</dt><dd>Writes the plan, then the actual code, one approved task at a time, in small increments.</dd></div>
+    <div class="row special"><dt>Test Agent</dt><dd>Tests each increment the moment it lands, and reruns every earlier test for the task alongside it, so nothing waits until the end.</dd></div>
+    <div class="row"><dt>Code Review Agent</dt><dd>Reads the finished code and flags problems — it never fixes them itself.</dd></div>
+    <div class="row"><dt>Verification Agent</dt><dd>Runs the real tests and reports the real results. No invented passes.</dd></div>
+    <div class="row"><dt>Pull Request Agent</dt><dd>The only one allowed to commit, push, and open the pull request — and only once every earlier approval is on record.</dd></div>
+  </dl>
+</section>
+
+<section id="parallel-meaning">
+  <h2>What does "parallel" actually mean here?</h2>
+  <p>Almost the whole relay is strictly one leg at a time: Requirements has to be approved before Architecture starts; Architecture before Design Review; and so on, all the way to the pull request. That's not a limitation — each leg depends on a decision made in the one before it, so running them out of order would mean building on a decision nobody has actually made yet.</p>
+  <p>Inside Implementation, this is the part that borrows from agile practice. Instead of building the whole task and testing it once at the end, the coordinator calls in two specialists together the moment a task is approved — <strong>Implementation Agent</strong> and <strong>Test Agent</strong>. Implementation Agent breaks the task into small increments and announces each one as it builds it; Test Agent tests that increment immediately, and reruns every earlier test for the same task in the same pass, so a regression shows up the moment it happens instead of at the end. They never touch the same files — one writes production code, the other only writes tests — so they can't collide, but neither can move past a failing increment alone; they check in together before the task counts as done.</p>
+</section>
+
+<section id="figure1">
+  <h2>The full relay</h2>
+  <div class="fig-wrap">
+    <svg viewBox="0 0 1500 230" role="img" aria-label="Eight pipeline stages in a row — Requirements, Architecture, Design Review, Plan, Implementation, Code Review, Verification, Pull Request — connected by arrows, each checked by a human before the next one starts. The Implementation stage is marked as the one place the line splits in two.">
+      <g style="color:var(--ink)">
+        <!-- connecting arrows + check ticks -->
+        <g style="color:var(--good)">
+          <!-- ticks drawn after boxes below for layering; placeholder group -->
+        </g>
+      </g>
+      <!-- boxes -->
+      <g font-family="IBM Plex Sans, sans-serif" font-size="13">
+        <!-- Requirements -->
+        <g style="color:var(--ink)">
+          <rect x="20" y="70" width="150" height="64" rx="8" fill="var(--surface)" stroke="currentColor" stroke-width="1.4"/>
+          <text x="95" y="106" text-anchor="middle" fill="currentColor">Requirements</text>
+        </g>
+        <!-- Architecture -->
+        <g style="color:var(--ink)">
+          <rect x="206" y="70" width="150" height="64" rx="8" fill="var(--surface)" stroke="currentColor" stroke-width="1.4"/>
+          <text x="281" y="106" text-anchor="middle" fill="currentColor">Architecture</text>
+        </g>
+        <!-- Design Review -->
+        <g style="color:var(--ink)">
+          <rect x="392" y="70" width="150" height="64" rx="8" fill="var(--surface)" stroke="currentColor" stroke-width="1.4"/>
+          <text x="467" y="106" text-anchor="middle" fill="currentColor">Design Review</text>
+        </g>
+        <!-- Plan -->
+        <g style="color:var(--ink)">
+          <rect x="578" y="70" width="150" height="64" rx="8" fill="var(--surface)" stroke="currentColor" stroke-width="1.4"/>
+          <text x="653" y="106" text-anchor="middle" fill="currentColor">Plan</text>
+        </g>
+        <!-- Implementation (highlighted) -->
+        <g style="color:var(--accent-2)">
+          <rect x="764" y="70" width="150" height="64" rx="8" fill="color-mix(in srgb, var(--accent-2) 12%, var(--surface))" stroke="currentColor" stroke-width="2"/>
+          <text x="839" y="106" text-anchor="middle" fill="currentColor" font-weight="600">Implementation</text>
+        </g>
+        <!-- Code Review -->
+        <g style="color:var(--ink)">
+          <rect x="950" y="70" width="150" height="64" rx="8" fill="var(--surface)" stroke="currentColor" stroke-width="1.4"/>
+          <text x="1025" y="106" text-anchor="middle" fill="currentColor">Code Review</text>
+        </g>
+        <!-- Verification -->
+        <g style="color:var(--ink)">
+          <rect x="1136" y="70" width="150" height="64" rx="8" fill="var(--surface)" stroke="currentColor" stroke-width="1.4"/>
+          <text x="1211" y="106" text-anchor="middle" fill="currentColor">Verification</text>
+        </g>
+        <!-- Pull Request -->
+        <g style="color:var(--ink)">
+          <rect x="1322" y="70" width="150" height="64" rx="8" fill="var(--surface)" stroke="currentColor" stroke-width="1.4"/>
+          <text x="1397" y="106" text-anchor="middle" fill="currentColor">Pull Request</text>
+        </g>
+      </g>
+      <!-- arrows between boxes, with check ticks -->
+      <g style="color:var(--ink)" stroke="currentColor" stroke-width="1.4" fill="none">
+        <line x1="170" y1="102" x2="198" y2="102"/>
+        <line x1="356" y1="102" x2="384" y2="102"/>
+        <line x1="542" y1="102" x2="570" y2="102"/>
+        <line x1="728" y1="102" x2="756" y2="102"/>
+        <line x1="914" y1="102" x2="942" y2="102"/>
+        <line x1="1100" y1="102" x2="1128" y2="102"/>
+        <line x1="1286" y1="102" x2="1314" y2="102"/>
+      </g>
+      <g fill="var(--ink)" stroke="none">
+        <polygon points="198,102 188,97 188,107"/>
+        <polygon points="384,102 374,97 374,107"/>
+        <polygon points="570,102 560,97 560,107"/>
+        <polygon points="756,102 746,97 746,107"/>
+        <polygon points="942,102 932,97 932,107"/>
+        <polygon points="1128,102 1118,97 1118,107"/>
+        <polygon points="1314,102 1304,97 1304,107"/>
+      </g>
+      <!-- check ticks on each arrow -->
+      <g style="color:var(--good)">
+        <g transform="translate(184,102)"><circle r="8" fill="var(--surface)" stroke="currentColor" stroke-width="1.3"/><polyline points="-3.5,0 -1,2.8 3.8,-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(370,102)"><circle r="8" fill="var(--surface)" stroke="currentColor" stroke-width="1.3"/><polyline points="-3.5,0 -1,2.8 3.8,-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(556,102)"><circle r="8" fill="var(--surface)" stroke="currentColor" stroke-width="1.3"/><polyline points="-3.5,0 -1,2.8 3.8,-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(742,102)"><circle r="8" fill="var(--surface)" stroke="currentColor" stroke-width="1.3"/><polyline points="-3.5,0 -1,2.8 3.8,-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(928,102)"><circle r="8" fill="var(--surface)" stroke="currentColor" stroke-width="1.3"/><polyline points="-3.5,0 -1,2.8 3.8,-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(1114,102)"><circle r="8" fill="var(--surface)" stroke="currentColor" stroke-width="1.3"/><polyline points="-3.5,0 -1,2.8 3.8,-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(1300,102)"><circle r="8" fill="var(--surface)" stroke="currentColor" stroke-width="1.3"/><polyline points="-3.5,0 -1,2.8 3.8,-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </g>
+      <text x="184" y="80" text-anchor="middle" class="diagram-label small" fill="var(--muted)" font-style="italic">a human checks before each tick</text>
+      <!-- fork hint under Implementation -->
+      <g style="color:var(--accent-2)">
+        <line x1="839" y1="134" x2="839" y2="156" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3,3"/>
+        <polygon points="839,160 834,152 844,152" fill="currentColor"/>
+        <text x="839" y="178" text-anchor="middle" class="diagram-label small" fill="currentColor">builder + tester, every task — see below</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Eight stages, almost always one specialist at a time. A human checks each handoff before the next stage starts. Implementation is the one stage that always runs two specialists together — detailed below.</figcaption>
+</section>
+
+<section id="figure2">
+  <h2>Build and test, increment by increment</h2>
+  <p>This is the default for every implementation task, not a special case. It's shown over time rather than by file, because that's the part that matters here: while Implementation Agent is already writing the next increment, Test Agent is still testing — and retesting — the one before it.</p>
+  <div class="fig-wrap">
+    <svg viewBox="0 0 1000 360" role="img" aria-label="Timeline showing Implementation Agent building three increments in a row on one lane, while Test Agent tests each increment and reruns earlier tests on a second lane underneath, with each test starting while the next increment is still being built, so building and testing overlap in time.">
+      <g font-family="IBM Plex Sans, sans-serif" font-size="13">
+        <text x="10" y="90" class="diagram-label" fill="var(--ink)" font-weight="600">Implementation</text>
+        <text x="10" y="106" class="diagram-label" fill="var(--ink)" font-weight="600">Agent</text>
+        <text x="10" y="260" class="diagram-label" fill="var(--accent-2)" font-weight="600">Test Agent</text>
+
+        <!-- lane divider -->
+        <line x1="140" y1="170" x2="950" y2="170" stroke="var(--line)" stroke-width="1"/>
+
+        <!-- top lane: increments -->
+        <g style="color:var(--ink)">
+          <rect x="140" y="50" width="190" height="70" rx="8" fill="var(--surface)" stroke="currentColor" stroke-width="1.4"/>
+          <text x="235" y="80" text-anchor="middle" fill="currentColor">Increment 1</text>
+          <text x="235" y="98" text-anchor="middle" fill="var(--muted)" class="diagram-label small">writes the code</text>
+
+          <rect x="360" y="50" width="190" height="70" rx="8" fill="var(--surface)" stroke="currentColor" stroke-width="1.4"/>
+          <text x="455" y="80" text-anchor="middle" fill="currentColor">Increment 2</text>
+          <text x="455" y="98" text-anchor="middle" fill="var(--muted)" class="diagram-label small">writes the code</text>
+
+          <rect x="580" y="50" width="190" height="70" rx="8" fill="var(--surface)" stroke="currentColor" stroke-width="1.4"/>
+          <text x="675" y="80" text-anchor="middle" fill="currentColor">Increment 3</text>
+          <text x="675" y="98" text-anchor="middle" fill="var(--muted)" class="diagram-label small">writes the code</text>
+        </g>
+
+        <!-- handoff arrows, amber = parallel moment -->
+        <g style="color:var(--accent-2)">
+          <line x1="300" y1="120" x2="262" y2="218" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4,4"/>
+          <polygon points="257,222 256,210 268,214" fill="currentColor"/>
+          <line x1="520" y1="120" x2="502" y2="218" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4,4"/>
+          <polygon points="497,222 496,210 508,214" fill="currentColor"/>
+          <line x1="740" y1="120" x2="722" y2="218" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4,4"/>
+          <polygon points="717,222 716,210 728,214" fill="currentColor"/>
+        </g>
+
+        <!-- bottom lane: tests, staggered/overlapping -->
+        <g style="color:var(--accent-2)">
+          <rect x="230" y="220" width="220" height="70" rx="8" fill="color-mix(in srgb, var(--accent-2) 10%, var(--surface))" stroke="currentColor" stroke-width="1.6"/>
+          <text x="340" y="250" text-anchor="middle" fill="currentColor" font-weight="600">Test increment 1</text>
+          <text x="340" y="268" text-anchor="middle" fill="var(--muted)" class="diagram-label small">pass before increment 2 lands</text>
+
+          <rect x="470" y="220" width="240" height="70" rx="8" fill="color-mix(in srgb, var(--accent-2) 10%, var(--surface))" stroke="currentColor" stroke-width="1.6"/>
+          <text x="590" y="250" text-anchor="middle" fill="currentColor" font-weight="600">Test increment 2</text>
+          <text x="590" y="268" text-anchor="middle" fill="var(--muted)" class="diagram-label small">+ rerun increment 1</text>
+
+          <rect x="690" y="220" width="240" height="70" rx="8" fill="color-mix(in srgb, var(--accent-2) 10%, var(--surface))" stroke="currentColor" stroke-width="1.6"/>
+          <text x="810" y="250" text-anchor="middle" fill="currentColor" font-weight="600">Test increment 3</text>
+          <text x="810" y="268" text-anchor="middle" fill="var(--muted)" class="diagram-label small">+ rerun 1 and 2</text>
+        </g>
+
+        <text x="590" y="305" text-anchor="middle" fill="var(--warn)" class="diagram-label small" font-style="italic">if increment 1 breaks here, stop before increment 3 starts</text>
+
+        <!-- time axis -->
+        <line x1="140" y1="332" x2="930" y2="332" stroke="var(--muted)" stroke-width="1.2"/>
+        <polygon points="936,332 926,327 926,337" fill="var(--muted)"/>
+        <text x="930" y="350" text-anchor="end" fill="var(--muted)" class="diagram-label small">time</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Implementation Agent builds in small increments; Test Agent tests each one the moment it lands and reruns the earlier ones in the same pass. The next increment starts while the last one is still being tested and retested, instead of everything queuing up for one test pass at the end.</figcaption>
+</section>
+
+<section id="where-run">
+  <h2>Where do the subagents actually run?</h2>
+  <p>Not on a server this project owns — on whatever Copilot session is running the coordinator at the time. What's real and durable is the logbook: a single JSON file (<code>.github/sdlc/state.json</code>) that every specialist's start and finish gets written to, through one small script. That logbook is what makes "two specialists at once" safe instead of chaotic: they're not sharing a desk, they're each writing to their own line, under their own task ID, in the same notebook — and nothing moves to the next stage until the coordinator has read both lines back and reconciled them.</p>
+  <div class="term">
+    <div class="bar">scripts/sdlc_state.py — the logbook, in practice</div>
+    <pre><span class="cmt"># Sequential — each stage waits for the one before it to be signed off</span>
+<span class="cmd">$ python scripts/sdlc_state.py dispatch</span> <span class="flag">--stage architecture</span>
+<span class="cmd">$ python scripts/sdlc_state.py agent</span> <span class="flag">--stage architecture --name architecture-agent --result completed</span>
+<span class="cmd">$ python scripts/sdlc_state.py approval</span> <span class="flag">--stage architecture --decision approved --by "Asha Rao"</span>
+
+<span class="cmt"># Parallel, default — every implementation task, two different task IDs</span>
+<span class="cmd">$ python scripts/sdlc_state.py dispatch</span> <span class="flag">--stage implementation --task T-07</span>
+<span class="cmd">$ python scripts/sdlc_state.py dispatch</span> <span class="flag">--stage implementation --task T-07-tests</span>
+<span class="cmt"># both run now — one writes the code, one tests it increment by increment</span>
+<span class="cmd">$ python scripts/sdlc_state.py agent</span> <span class="flag">--stage implementation --task T-07 --name implementation-agent --result completed</span>
+<span class="cmd">$ python scripts/sdlc_state.py agent</span> <span class="flag">--stage implementation --task T-07-tests --name test-agent --result completed</span></pre>
+  </div>
+</section>
+
+<section id="reference-table">
+  <h2>Stage by stage</h2>
+  <div class="table-wrap">
+    <table>
+      <caption>Every stage in order. Implementation is the only row that's ever two things at once.</caption>
+      <thead>
+        <tr><th>Stage</th><th>One at a time, or parallel</th><th>Who runs it</th><th>What a human has to do</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Requirements</td><td>Sequential</td><td>Requirements Agent</td><td>Approve the requirements doc</td></tr>
+        <tr><td>Architecture</td><td>Sequential</td><td>Architecture Agent</td><td>Approve the architecture doc</td></tr>
+        <tr><td>Design Review</td><td>Sequential</td><td>Design Review Agent</td><td>Approve the review</td></tr>
+        <tr><td>Plan</td><td>Sequential</td><td>Implementation Agent</td><td>Approve the plan, then each task</td></tr>
+        <tr class="highlight"><td>Implementation <span class="chip">build + test</span></td><td>Sequential overall — parallel inside, for every task</td><td>Implementation Agent + Test Agent, together</td><td>Approve each task before it starts</td></tr>
+        <tr><td>Code Review</td><td>Sequential</td><td>Code Review Agent</td><td>Approve the fixes</td></tr>
+        <tr><td>Verification</td><td>Sequential</td><td>Verification Agent</td><td>Check the evidence is real, not invented</td></tr>
+        <tr><td>Pull Request</td><td>Sequential</td><td>Pull Request Agent</td><td>Approve publishing — then it's verified live on GitHub</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>In three sentences</h2>
+  <div class="takeaways">
+    <ol>
+      <li>Almost the entire pipeline runs one specialist at a time, and nothing moves forward without a named human saying yes.</li>
+      <li>Implementation is the exception by design: every task pairs a builder with a tester who work at the same time, the way feature work and tests grow together on an agile team instead of in two separate phases.</li>
+      <li>Testing happens increment by increment, not once at the end — every pass reruns the earlier tests too, so a regression is caught the moment it happens, and it's safe because the two specialists never touch the same file and both check in to the same logbook before anyone moves on.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Reference: <code>.github/agents/sdlc-orchestrator.agent.md</code>, <code>.github/agents/test-agent.agent.md</code>, and <code>scripts/sdlc_state.py</code> in this repository.
+</footer>
+
+</div>
+</body>
+</html>
