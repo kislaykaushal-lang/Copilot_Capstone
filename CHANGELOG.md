@@ -9,9 +9,22 @@ Create dated/versioned release sections only when a release actually occurs.
 
 ### Added
 
-- Versioned persistent SDLC execution state and history with atomic writes, backup
-  restoration, lifecycle statuses, agent tracking, and bounded retry classification
-  (local changes; publication pending).
+- Shared API foundation: injectable clock with a configurable time zone, RFC 9457 Problem
+  Details errors with a `code` from one catalog and field-level `errors`, deny-by-default
+  stateless security (no sign-in mechanism yet), and console log redaction; adds the Spring
+  MVC web starter ([PR #3](https://github.com/kislaykaushal-lang/Copilot_Capstone/pull/3)).
+- Maven and Spring Boot baseline for the Employee Leave Management System (Spring Data JPA,
+  validation, security, in-memory H2, context smoke tests, and JaCoCo reporting), with no
+  default security user or committed credentials
+  ([PR #3](https://github.com/kislaykaushal-lang/Copilot_Capstone/pull/3)).
+- Persistent SDLC audit log with atomic writes and backup restoration, recording agent runs,
+  approvals with approver and comment, and stop reasons, with a generated readable report in
+  `docs/audit-report.md`
+  ([PR #3](https://github.com/kislaykaushal-lang/Copilot_Capstone/pull/3)).
+- Orchestrator resume from the audit log, gated agent dispatch with execution context, and
+  error handling in `error_handling/`: three retries for transient errors and a
+  permission-required stop for access errors
+  ([PR #3](https://github.com/kislaykaushal-lang/Copilot_Capstone/pull/3)).
 - Branch-first checkpoint before Jira requirements work, including verified base selection,
   ticket-branch resumption, and protection of unrelated local changes
   ([PR #1](https://github.com/kislaykaushal-lang/Copilot_Capstone/pull/1)).
@@ -31,5 +44,10 @@ Create dated/versioned release sections only when a release actually occurs.
 
 ### Removed
 
+- Jira integration and board checks: Confluence pages are now the only requirements source
+  ([PR #3](https://github.com/kislaykaushal-lang/Copilot_Capstone/pull/3)).
+- Unused review agent, hook notes, duplicate skill set, duplicate Confluence connection,
+  prompt files replaced by numbered skills, the separate history store, and committed
+  Python cache files ([PR #3](https://github.com/kislaykaushal-lang/Copilot_Capstone/pull/3)).
 - Previous story artifacts, archives, ShopSmart implementation and tests, and their
   application-specific package configuration to prepare for a new story.

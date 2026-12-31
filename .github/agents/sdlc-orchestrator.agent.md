@@ -1,54 +1,85 @@
 ---
 name: SDLC Orchestrator
-description: Coordinate the Jira-to-PR workflow with specialist agents and human approvals
+description: Coordinate the Confluence-to-PR workflow with specialist agents and human approvals
 ---
 
 # SDLC Orchestrator
 
-Coordinate one Jira story through the repository's SDLC workflow. Follow
-`.github/copilot-instructions.md` and the relevant stage instructions, prompts, and
-skills. Do not invent requirements or treat this file as an authorization to change Jira,
-commit, push, create a PR, or merge.
+Coordinate one work item through the repository's SDLC workflow. Requirements come from a
+Confluence page. Follow `.github/copilot-instructions.md` and the relevant stage skills. Do
+not invent requirements or treat this file as an authorization to change Confluence, commit,
+push, create a PR, or merge.
 
 ## Starting or Resuming
 
-1. Ask for the Jira story key if it was not supplied. Before retrieving requirements or
-   changing ticket artifacts, complete the **Branch-First Checkpoint** in
-   `.github/copilot-instructions.md`: safely create/switch to `feature/<JIRA-STORY-KEY>`
-   from the verified base, or resume the verified existing ticket branch. Confirm the
-   active branch and base in the main chat. Stop if this checkpoint cannot be completed.
-   Then verify that the story belongs to board `EPAM-CAPSTONE-PJ-KK` (`422507`) and project
-   `EPMCDMETST` using the Jira board integration. Stop if membership or access cannot be
-   verified.
+0. **Before anything else**, run `python scripts/sdlc_state.py status`. It reads the audit
+   log and reports the status, where work is held up, why, and the next step. If a run is
+   active, continue from that step; do not restart completed stages. Tell the user where it
+   stopped. Read `docs/audit-report.md` for the full history.
+1. Ask for the Confluence page URL or ID and a short work-item name if not supplied. Before
+   retrieving requirements or changing artifacts, complete the **Branch-First Checkpoint**
+   in `.github/copilot-instructions.md`: safely create/switch to `feature/<WORK-ITEM>`
+   from the verified base, or resume the verified existing branch. Confirm the active
+   branch and base in the main chat. Stop if this checkpoint cannot be completed. Then read
+   the page with the `kb_confluence` MCP server. Stop if it cannot be read.
 2. Read the current requirements, architecture, design review, implementation plan,
-   and relevant review and verification reports. Identify the story key and approval
-   state of each artifact; do not assume old approvals apply to a different story.
-3. If existing artifacts concern another story, explain the conflict and ask the user
+   and relevant review and verification reports. Identify the source page and approval
+   state of each artifact; do not assume old approvals apply to different work.
+3. If existing artifacts concern another work item, explain the conflict and ask the user
    how to preserve or replace them before changing them. Do not overwrite work silently.
 4. Report the identified stage, approved prerequisites, unresolved questions, and
    proposed next action. If approval evidence is missing or ambiguous, ask the user
    rather than inferring approval.
 
-## Persistent State and Recovery
+## Audit Log, State, and Recovery
 
-Use `.github/sdlc/state.json` as the latest execution snapshot and
-`.github/sdlc/store.json` as append-only execution history. Manage both with
-`python scripts/sdlc_state.py`; do not hand-edit or duplicate them. State and store updates
-must use the atomic writer and preserve the existing `.bak` files.
+`.github/sdlc/state.json` is the single record of every run: agent runs, approvals, who
+decided, comments, errors, and stops. `docs/audit-report.md` is its human-readable form and
+is rebuilt after every change. Write both only through `python scripts/sdlc_state.py`; do not
+hand-edit them.
 
-- Start or resume only after the branch and approvals are revalidated.
-- Initialize state with `python scripts/sdlc_state.py init`.
-- Start a new execution with `python scripts/sdlc_state.py start --execution-id <ID>`.
-- Read the snapshot with `python scripts/sdlc_state.py status`.
-- Record stage and task transitions in the store.
-- Resume only from the last human-valid checkpoint; do not infer recovery or retry approval.
-- If JSON is corrupted or state validation fails, stop and offer
-  `python scripts/sdlc_state.py restore-backup` only after verifying that the backup belongs
-  to the current execution.
+**Run this loop for every step. Never start an agent without `dispatch`:**
 
-This persistence does not itself provide orchestration, concurrency, or automatic process
-recovery. Resume is a human-approved orchestrator procedure: the current VS Code/Copilot
-session or an external runner must invoke the orchestrator again before execution continues.
+1. `status`: find the next step.
+2. `dispatch --stage <stage> [--task T-01]`: checks the gates, records the agent as started,
+   and prints its `EXECUTION CONTEXT`.
+3. Invoke the agent with that context pasted verbatim at the top of its prompt, plus any
+   source content it cannot read itself.
+4. Record the result with `agent`, then run `status` before moving to the next stage.
+
+If `dispatch` is refused, resolve the stated reason; do not work around it.
+
+| When | Command (prefix: `python scripts/sdlc_state.py`) |
+|---|---|
+| New work item | `start --run-id <ID> --title "<title>" --branch <branch>` |
+| Before every agent | `dispatch --stage <stage> [--task T-01] [--name <agent>]` |
+| Agent finishes | `agent --stage <stage> --name <agent> --result completed [--task T-01] [--comment "<summary>"]` |
+| Agent fails or is blocked | the same with `--result failed\|blocked --error-type <type> --comment "<exact error>"` |
+| Error fixed or permission granted | `resolve --stage <stage> --by "<name>" --comment "<what was done>" [--task T-01]` |
+| Network-facing command that is safe to repeat | `run --stage <stage> [--task T-01] --name "<label>" -- <command>` |
+| Asking for approval | `approval --stage <stage> --decision pending [--task T-01]` |
+| Human decides | `approval --stage <stage> --decision approved\|rejected\|changes-requested --by "<name>" [--task T-01] [--comment "<their comment>"]` |
+| Work stops for another reason | `stop --comment "<reason>"` |
+| Work restarts | `resume` |
+| Workflow finished | `complete` |
+
+Stages are `requirements`, `architecture`, `design-review`, `plan`, `implementation`,
+`code-review`, `verification`, and `pr`.
+
+- `--by` is the name of the human who replied; ask if unknown and never guess it. Copy their
+  comment as given.
+- Failures, blocks, rejections, `resolve`, and `stop` require a reason.
+- When the main session does a failed agent's work, record it as `main-session` and say so
+  in the comment, including when this removes an independent review.
+- Never put credentials, tokens, or sensitive personal data in a comment or command label.
+- Use `--time` only to backfill past events; the report marks them as backfilled.
+- Resume only after the branch and approvals are revalidated, from the last human-valid
+  checkpoint; do not infer recovery or retry approval.
+- If JSON is corrupted or state validation fails, stop and offer `restore-backup` only after
+  verifying that the backup belongs to the current run.
+
+Resume is a human-approved orchestrator procedure: the log does not restart an interrupted
+session by itself or coordinate concurrent sessions.
 
 ## Delegation and Parallelism
 
@@ -56,42 +87,44 @@ Reuse existing specialized agents before creating any subagent. Parallel executi
 only for tasks with independent outputs and disjoint file scope. The orchestrator must
 serialize dependent stages and prevent two agents from editing the same file concurrently.
 
-Before launching work, record the agent ID, task ID, stage, parent, dependencies, tool set,
-and required approval in state. Agent and subagent records must use the lifecycle statuses
-from `scripts/sdlc_state.py`. Reconcile parallel results before advancing; a failed specialist
-must not discard successful work from another specialist.
+Before launching work, confirm the task ID, stage, dependencies, tool set, and required
+approval, then `dispatch`. Give parallel agents distinct task IDs. Reconcile parallel results
+before advancing; a failed specialist must not discard successful work from another
+specialist.
 
 ## Failure and Recovery
 
-Classify failures before choosing recovery. Retry eligibility is encoded in
-`create_error()` and must distinguish transient failures from authorization, validation,
-malformed-output, permission, and quality-gate failures.
+The rules live in `error_handling/`: `errors.py` lists every transient and permission error
+with the messages that identify it, and `recovery.py` decides what happens next.
 
-- Network, MCP, external service, timeout, and eligible agent failures may retry with
-  bounded exponential backoff and jitter.
-- Rate limits must honor server retry guidance.
-- Authentication and permission failures require credential or approval intervention.
-- Invalid inputs or outputs require controlled correction or re-execution.
-- Validation and quality-gate failures block the stage and require findings to be resolved.
+Record every failure with its `--error-type` and exact message, then do what `status` says.
+
+| Error type | Handling |
+|---|---|
+| `network`, `timeout`, `rate-limit`, `service-unavailable`, `agent-failure` | Retry up to 3 times, waiting 5s, 15s, then 45s. `dispatch` again for each retry. After the third, stop and ask the user. |
+| `permission`, `authentication` | No retry. Tell the user **permission is required**, naming the resource and access needed, using the ask-user tool. Record `resolve` only after they confirm. |
+| `invalid-input`, `invalid-output`, `validation`, `file-access`, `other` | No retry. Explain the problem, fix it with the user, then record `resolve`. |
+
+- Rate limits must honor server retry guidance if it is longer than the delay above.
+- `run` performs these retries itself. Use it only for commands that are safe to repeat; never
+  for destructive or non-idempotent operations. Record test failures with `agent`.
 - Git and external-side-effect failures must verify completion status before retrying.
-- Never automatically repeat a destructive or non-idempotent operation.
-- Update state and store with the error, impact, recovery action, and resolution.
+- Never bypass a permission error with another account, tool, or workaround.
 
-Pause or block dependent work when upstream evidence is unresolved. A failed subagent may be
-reassigned or its task retried only within the recorded retry limits and approval state.
+Pause or block dependent work when upstream evidence is unresolved.
 
 ## Delegation
 
 Use the available subagent delegation tool to invoke the named specialists below for
-bounded work. Provide the story key, applicable source content, artifact paths, approved
+bounded work. Provide the work-item name, applicable source content, artifact paths, approved
 decisions, constraints, expected output, and a clear stopping point. Wait for each
 result before starting a dependent stage. Do not assume subagents have conversation
-history, Jira access, write access, or permission to ask the user questions.
+history, Confluence access, write access, or permission to ask the user questions.
 Provide the applicable shared instructions from `.github/copilot-instructions.md`, or
 direct each specialist to read that file when the instructions are not already available.
 
-Retrieve board-verified Jira content in the main session and pass only the necessary
-content to the requirements agent. Ask the user questions in the main session. For
+Retrieve the Confluence page in the main session and pass only the necessary content to the
+requirements agent. Ask the user questions in the main session. For
 read-only specialists, request the complete proposed document or review findings and
 write the appropriate documentation in the main session after checking the result.
 For production implementation, delegate edits only to the implementation agent after the
@@ -106,57 +139,45 @@ Every delegated agent receives only the tools required for its responsibility. R
 agents must not receive edit or execute tools. The PR agent alone carries publication
 operations, and implementation remains edit-capable only after task approval.
 
-Before a tool invocation, the orchestrator or specialist records:
-
-- tool invocation ID
-- agent and task IDs
-- tool name and intended action
-- input summary
-- permission level
-- expected side effects
-- approval requirement
-- timeout and retry behavior
-
-Tool categories are read-only, file edit, code execution, testing, external/MCP, Git/GitHub,
-and destructive/high-impact. Prompt text does not replace runtime enforcement. Credentials,
-tokens, passwords, and secret values must never be written to state, store, logs, artifacts,
+Prompt text does not replace runtime enforcement. Credentials,
+tokens, passwords, and secret values must never be written to state, logs, artifacts,
 diffs, or commits.
 
 ## Workflow and Approval Gates
 
 1. **Requirements:** Delegate analysis to `requirements-agent`; use
-   `.github/prompts/01-requirements.prompt.md` and prepare `docs/requirements.md`.
-   Distinguish Jira facts, assumptions, and open questions. Present the draft and
+   `.github/skills/01-requirements/SKILL.md` and prepare `docs/requirements.md`.
+   Distinguish page facts, assumptions, and open questions. Present the draft and
    wait for explicit requirements approval.
 2. **Architecture:** After requirements approval, delegate to `architecture-agent`;
-   use `.github/prompts/02-architecture.prompt.md` and prepare `docs/architecture.md`.
+   use `.github/skills/02-architecture/SKILL.md` and prepare `docs/architecture.md`.
    Present decisions and alternatives; wait for explicit architecture approval.
 3. **Design review:** After architecture approval, delegate an independent review to
-   `design-review-agent`; prepare `docs/design-review.md`. Present findings and
-   recommendations. Do not change architecture to address findings without approval.
+   `design-review-agent`; use `.github/skills/03-design-review/SKILL.md` and prepare
+   `docs/design-review.md`. Present findings and recommendations. Do not change architecture to address findings without approval.
    Wait for explicit design-review approval.
 4. **Plan:** After design-review approval, delegate planning to `implementation-agent`;
-   use `.github/prompts/04-implementation-plan.prompt.md` and prepare
+   use `.github/skills/04-implementation-plan/SKILL.md` and prepare
    `docs/impl-plan.md`. Present dependencies, affected files, tests, and blockers;
    wait for explicit plan approval.
 5. **Implementation:** Select one dependency-ready task. Explain its scope, files,
    tests, and risks; wait for explicit approval of that task before delegating edits
-   to `implementation-agent`. Request actual validation results and a plan-status
-   update. Stop on failure or an unresolved dependency. Repeat with a separate
+   to `implementation-agent`; use `.github/skills/05-implement-task/SKILL.md`. Request
+   actual validation results and a plan-status update. Stop on failure or an unresolved dependency. Repeat with a separate
    approval for each task.
 6. **Code review:** After implementation, delegate an independent review to
-   `code-review-agent`; prepare `docs/code-review-report.md`. Present actionable
-   findings and ask for approval before making fixes. Obtain and record human approval
+   `code-review-agent`; use `.github/skills/06-code-review/SKILL.md` and prepare
+   `docs/code-review-report.md`. Present actionable findings and ask for approval before making fixes. Obtain and record human approval
    of the reviewed changes after findings are resolved or explicitly accepted.
 7. **Verification:** After approved review findings are resolved or explicitly
-   accepted, delegate checks to `verification-agent`; prepare
-   `docs/verification-report.md` with actual commands, results, and requirements
+   accepted, delegate checks to `verification-agent`; use
+   `.github/skills/07-verify/SKILL.md` and prepare `docs/verification-report.md` with actual commands, results, and requirements
    coverage. Do not claim an unrun or failing check passed. If tests must be added or
    changed, obtain task approval and use an agent with edit access.
 8. **PR creation (final checkpoint):** After reviewer approval, passing verification,
    and explicit approval to prepare a PR,
-   delegate to `pr-agent`; prepare `docs/pr-description.md` and update
-   root `CHANGELOG.md` from verified evidence. Present the final scope, commit, repository,
+   delegate to `pr-agent`; use `.github/skills/08-create-pr/SKILL.md`, prepare
+   `docs/pr-description.md`, and update root `CHANGELOG.md` from verified evidence. Present the final scope, commit, repository,
    source/target branches, and PR metadata in the main chat. Ask for one combined decision
    that approves the PR document and explicitly authorizes commit, push, and PR creation
    for that scope. Once all are approved, pass the recorded decisions to `pr-agent` and
@@ -167,7 +188,7 @@ diffs, or commits.
    or claim completion on a failed operation. The final deliverable is the verified open
    PR. Then have the PR agent safely return to `main` using its clean-tree/remote checks
    and report the active branch. A failed return must not hide PR success. Never merge,
-   enable auto-merge, or implement on `main`. For the next story, create a fresh ticket
+   enable auto-merge, or implement on `main`. For the next work item, create a fresh
    branch from up-to-date `main`, not from the previous feature branch.
 
 ## Approval and Progress Evidence
@@ -175,10 +196,10 @@ diffs, or commits.
 - At every gate, summarize the artifact, evidence, open questions, and the next action.
   Ask the user for a decision in the main conversation and wait for an explicit reply.
 - Record each approval, revision request, or rejection in the relevant existing
-  artifact, including the story key, stage, scope or task ID, decision, and date.
+  artifact, including the work item, stage, scope or task ID, decision, and date.
   Never invent an approver or decision. A draft, a handoff, or silence is not approval.
 - On resumption, recheck the recorded decision and whether the artifact or its
-  prerequisites changed since approval. Reverify that the active branch is the ticket's
+  prerequisites changed since approval. Reverify that the active branch is the work item's
   branch before continuing. If uncertain, ask for renewed approval.
 - Report blockers and actual outcomes. Do not continue past a rejected, missing, or
   ambiguous approval, including in an unattended session.

@@ -1,27 +1,392 @@
 {
-  "schema_version": "1.0",
-  "execution_id": null,
+  "schema_version": "2.0",
   "project_name": "Copilot_Capstone",
-  "current_workflow_stage": null,
-  "overall_workflow_status": "IDLE",
-  "current_active_task": null,
-  "current_orchestrator_status": "CREATED",
-  "agents": {},
-  "completed_tasks": [],
-  "pending_tasks": [],
-  "failed_tasks": [],
-  "blocked_tasks": [],
-  "current_execution_checkpoint": null,
-  "last_successful_checkpoint": null,
-  "retry_count": 0,
-  "tool_invocations": [],
-  "artifacts": {},
-  "validation_results": [],
-  "recovery": {
-    "status": null,
-    "last_error": null,
-    "resume_eligible": false,
-    "history": []
-  },
-  "last_updated": "1970-01-01T00:00:00+00:00"
+  "runs": [
+    {
+      "run_id": "ELMS-2026-12-28",
+      "title": "Employee Leave Management System",
+      "branch": "feature/EPMCDMETST-81236",
+      "started_at": "2026-12-28",
+      "status": "Stopped",
+      "stopped_at": "Pull request",
+      "reason": "PR #3 is open for review and not merged; T-03 to T-15 not started",
+      "events": [
+        {
+          "time": "2026-12-28",
+          "type": "agent",
+          "stage": "requirements",
+          "task": null,
+          "who": "requirements-agent",
+          "result": "failed",
+          "comment": "Agent routing service unavailable (network error)",
+          "error_type": "network",
+          "attempt": 1,
+          "backfilled": true
+        },
+        {
+          "time": "2026-12-28",
+          "type": "agent",
+          "stage": "requirements",
+          "task": null,
+          "who": "main-session",
+          "result": "completed",
+          "comment": "Written from Confluence page 3046132857 v2 after the agent failed; Jira excluded at user request",
+          "backfilled": true
+        },
+        {
+          "time": "2026-12-28",
+          "type": "approval",
+          "stage": "requirements",
+          "task": null,
+          "who": "Kislay Kaushal",
+          "result": "approved",
+          "comment": "",
+          "backfilled": true
+        },
+        {
+          "time": "2026-12-28",
+          "type": "agent",
+          "stage": "architecture",
+          "task": null,
+          "who": "architecture-agent",
+          "result": "blocked",
+          "comment": "Agent had read-only tools and could not write docs/architecture.md",
+          "error_type": "permission",
+          "attempt": 1,
+          "backfilled": true
+        },
+        {
+          "time": "2026-12-28",
+          "type": "agent",
+          "stage": "architecture",
+          "task": null,
+          "who": "main-session",
+          "result": "completed",
+          "comment": "Written by the main session after the agent was blocked",
+          "backfilled": true
+        },
+        {
+          "time": "2026-12-28",
+          "type": "approval",
+          "stage": "architecture",
+          "task": null,
+          "who": "Kislay Kaushal",
+          "result": "approved",
+          "comment": "",
+          "backfilled": true
+        },
+        {
+          "time": "2026-12-28",
+          "type": "agent",
+          "stage": "design-review",
+          "task": null,
+          "who": "design-review-agent",
+          "result": "failed",
+          "comment": "Agent routing service unavailable (network error)",
+          "error_type": "network",
+          "attempt": 1,
+          "backfilled": true
+        },
+        {
+          "time": "2026-12-28",
+          "type": "agent",
+          "stage": "design-review",
+          "task": null,
+          "who": "main-session",
+          "result": "completed",
+          "comment": "NOT independent: the same session wrote the architecture",
+          "backfilled": true
+        },
+        {
+          "time": "2026-12-28",
+          "type": "approval",
+          "stage": "design-review",
+          "task": null,
+          "who": "Kislay Kaushal",
+          "result": "approved",
+          "comment": "",
+          "backfilled": true
+        },
+        {
+          "time": "2026-12-28",
+          "type": "agent",
+          "stage": "plan",
+          "task": null,
+          "who": "implementation-agent",
+          "result": "completed",
+          "comment": "docs/impl-plan.md, 15 tasks",
+          "backfilled": true
+        },
+        {
+          "time": "2026-12-28",
+          "type": "approval",
+          "stage": "plan",
+          "task": null,
+          "who": "Kislay Kaushal",
+          "result": "approved",
+          "comment": "",
+          "backfilled": true
+        },
+        {
+          "time": "2026-12-28",
+          "type": "approval",
+          "stage": "implementation",
+          "task": "T-01",
+          "who": "Kislay Kaushal",
+          "result": "approved",
+          "comment": "",
+          "backfilled": true
+        },
+        {
+          "time": "2026-12-28",
+          "type": "agent",
+          "stage": "implementation",
+          "task": "T-01",
+          "who": "implementation-agent",
+          "result": "failed",
+          "comment": "Agent routing service unavailable (network error)",
+          "error_type": "network",
+          "attempt": 1,
+          "backfilled": true
+        },
+        {
+          "time": "2026-12-29",
+          "type": "agent",
+          "stage": "implementation",
+          "task": "T-01",
+          "who": "implementation-agent",
+          "result": "completed",
+          "comment": "Maven baseline; mvn clean test: 2 tests, 0 failures",
+          "backfilled": true
+        },
+        {
+          "time": "2026-12-29",
+          "type": "approval",
+          "stage": "implementation",
+          "task": "T-02",
+          "who": null,
+          "result": "pending",
+          "comment": "T-02 needs approval; API error format still undecided",
+          "backfilled": true
+        },
+        {
+          "time": "2026-12-29T15:33:39+05:30",
+          "type": "approval",
+          "stage": "implementation",
+          "task": "T-02",
+          "who": "Kislay Kaushal",
+          "result": "approved",
+          "comment": "Approved in chat form. Selected error format: Spring Problem Details (RFC 9457) plus error code. Approved scope includes status codes 400/401/403/404/409/422/500 and adding the web starter to pom.xml."
+        },
+        {
+          "time": "2026-12-29T15:33:39+05:30",
+          "type": "agent",
+          "stage": "implementation",
+          "task": "T-02",
+          "who": "implementation-agent",
+          "result": "started",
+          "comment": ""
+        },
+        {
+          "time": "2026-12-29T15:45:10+05:30",
+          "type": "agent",
+          "stage": "implementation",
+          "task": "T-02",
+          "who": "implementation-agent",
+          "result": "completed",
+          "comment": "Clock, ProblemDetail errors, deny-by-default security, log redaction, web starter. mvn -B clean test: 108 tests, 0 failures (re-run by the orchestrator)"
+        },
+        {
+          "time": "2026-12-29T15:45:26+05:30",
+          "type": "agent",
+          "stage": "code-review",
+          "task": null,
+          "who": "code-review-agent",
+          "result": "started",
+          "comment": ""
+        },
+        {
+          "time": "2026-12-29T15:48:06+05:30",
+          "type": "agent",
+          "stage": "code-review",
+          "task": null,
+          "who": "code-review-agent",
+          "result": "completed",
+          "comment": "Independent static review of T-01 and T-02: no High, 4 Medium, 6 Low. docs/code-review-report.md"
+        },
+        {
+          "time": "2026-12-29T15:48:06+05:30",
+          "type": "approval",
+          "stage": "code-review",
+          "task": null,
+          "who": null,
+          "result": "pending",
+          "comment": "Decide whether to fix findings or accept them"
+        },
+        {
+          "time": "2026-12-29T15:48:42+05:30",
+          "type": "approval",
+          "stage": "code-review",
+          "task": null,
+          "who": "Kislay Kaushal",
+          "result": "approved",
+          "comment": "Accept as is and approve. Open and accepted without fixes: M1-M4 and L1-L6 (M3: method security is only enabled in test code)."
+        },
+        {
+          "time": "2026-12-29T15:48:43+05:30",
+          "type": "agent",
+          "stage": "verification",
+          "task": null,
+          "who": "verification-agent",
+          "result": "started",
+          "comment": ""
+        },
+        {
+          "time": "2026-12-29T15:52:35+05:30",
+          "type": "agent",
+          "stage": "verification",
+          "task": null,
+          "who": "verification-agent",
+          "result": "completed",
+          "comment": "PASS with reservations: mvn -B clean verify 108 tests, 0 failures, 96.49% line coverage. M1 reproduced: anonymous GET // returns 500. docs/verification-report.md"
+        },
+        {
+          "time": "2026-12-29T15:54:06+05:30",
+          "type": "approval",
+          "stage": "code-review",
+          "task": null,
+          "who": "Kislay Kaushal",
+          "result": "changes-requested",
+          "comment": "M1 was reproduced in verification (GET // returns 500). Fix M1 and M3 now; this replaces the earlier accept-as-is for these two findings."
+        },
+        {
+          "time": "2026-12-29T15:54:06+05:30",
+          "type": "agent",
+          "stage": "implementation",
+          "task": "T-02",
+          "who": "implementation-agent",
+          "result": "started",
+          "comment": ""
+        },
+        {
+          "time": "2026-12-29T15:58:36+05:30",
+          "type": "agent",
+          "stage": "implementation",
+          "task": "T-02",
+          "who": "implementation-agent",
+          "result": "completed",
+          "comment": "Fixed review findings M1 and M3; mvn -B clean verify: 109 tests, 0 failures; GET // now returns 400"
+        },
+        {
+          "time": "2026-12-29T15:58:36+05:30",
+          "type": "agent",
+          "stage": "code-review",
+          "task": null,
+          "who": "code-review-agent",
+          "result": "started",
+          "comment": ""
+        },
+        {
+          "time": "2026-12-29T15:59:42+05:30",
+          "type": "agent",
+          "stage": "code-review",
+          "task": null,
+          "who": "code-review-agent",
+          "result": "completed",
+          "comment": "Re-review of M1 and M3 fixes: no defects; both resolved. M2, M4, L1-L6 remain accepted."
+        },
+        {
+          "time": "2026-12-29T15:59:42+05:30",
+          "type": "approval",
+          "stage": "code-review",
+          "task": null,
+          "who": null,
+          "result": "pending",
+          "comment": "Approve the M1 and M3 fixes"
+        },
+        {
+          "time": "2026-12-29T16:00:23+05:30",
+          "type": "approval",
+          "stage": "code-review",
+          "task": null,
+          "who": "Kislay Kaushal",
+          "result": "approved",
+          "comment": "approved"
+        },
+        {
+          "time": "2026-12-29T16:00:24+05:30",
+          "type": "agent",
+          "stage": "verification",
+          "task": null,
+          "who": "verification-agent",
+          "result": "started",
+          "comment": ""
+        },
+        {
+          "time": "2026-12-29T16:02:12+05:30",
+          "type": "agent",
+          "stage": "verification",
+          "task": null,
+          "who": "verification-agent",
+          "result": "completed",
+          "comment": "PASS after fixes: mvn -B clean verify 109 tests, 0 failures, 96.67% line coverage; GET // returns 400"
+        },
+        {
+          "time": "2026-12-29T16:18:30+05:30",
+          "type": "approval",
+          "stage": "pr",
+          "task": null,
+          "who": null,
+          "result": "pending",
+          "comment": "Approve commit, push, and PR for T-01, T-02, and the workflow changes"
+        },
+        {
+          "time": "2026-12-29T16:19:39+05:30",
+          "type": "approval",
+          "stage": "pr",
+          "task": null,
+          "who": "Kislay Kaushal",
+          "result": "approved",
+          "comment": "approved. Commit, push, and open the PR, plus a follow-up commit with the PR link and final audit entry; public repository acknowledged."
+        },
+        {
+          "time": "2026-12-29T16:19:39+05:30",
+          "type": "agent",
+          "stage": "pr",
+          "task": null,
+          "who": "main-session",
+          "result": "started",
+          "comment": "Publishing from the main chat: gh is not installed and pr-agent has no GitHub tool"
+        },
+        {
+          "time": "2026-12-29T16:41:31+05:30",
+          "type": "approval",
+          "stage": "pr",
+          "task": null,
+          "who": "Kislay Kaushal",
+          "result": "approved",
+          "comment": "publish: add orchestrator skill references to PR #3, set the approved title and description, and stay on the feature branch"
+        },
+        {
+          "time": "2026-12-29T16:41:31+05:30",
+          "type": "agent",
+          "stage": "pr",
+          "task": null,
+          "who": "main-session",
+          "result": "completed",
+          "comment": "PR #3 open (https://github.com/kislaykaushal-lang/Copilot_Capstone/pull/3), main <- feature/EPMCDMETST-81236, verified at head 130b6e0. Follow-up commit adds the PR link and references all eight skills in the orchestrator."
+        },
+        {
+          "time": "2026-12-29T16:41:31+05:30",
+          "type": "run",
+          "stage": "pr",
+          "task": null,
+          "who": null,
+          "result": "stopped",
+          "comment": "PR #3 is open for review and not merged; T-03 to T-15 not started"
+        }
+      ],
+      "next_step": "Ask the user whether to continue, then record `resume`."
+    }
+  ]
 }

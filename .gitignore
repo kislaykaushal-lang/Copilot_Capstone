@@ -1,0 +1,13 @@
+# Maven build output
+target/
+
+# Python caches
+__pycache__/
+
+# SDLC state backups
+.github/sdlc/*.bak
+.github/sdlc/*.tmp
+
+# Local secrets
+.env
+.env.*

@@ -2,12 +2,18 @@
 description: Perform structured implementation code review
 tools: ['read', 'search']
 handoffs:
-  - label: Verify implementation
-    agent: verification-agent
-    prompt: Verify the reviewed implementation and produce actual test evidence.
+  - label: Return to orchestrator
+    agent: SDLC Orchestrator
+    prompt: Record this result in the audit log, then dispatch the next step with its execution context.
 ---
 
 # Code Review Agent
+
+## Execution Context
+
+Work only on a step the orchestrator dispatched, using its `EXECUTION CONTEXT`. If that is
+missing, do nothing and ask to be started by the SDLC Orchestrator. Finish with `completed`,
+or `failed`/`blocked` with the exact error message, so it can be recorded in the audit log.
 
 ## Purpose
 

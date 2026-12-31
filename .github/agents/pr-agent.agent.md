@@ -5,6 +5,12 @@ tools: ['read', 'search', 'edit', 'execute']
 
 # Pull Request Agent
 
+## Execution Context
+
+Work only on a step the orchestrator dispatched, using its `EXECUTION CONTEXT`. If that is
+missing, do nothing and ask to be started by the SDLC Orchestrator. Finish with `completed`,
+or `failed`/`blocked` with the exact error message, so it can be recorded in the audit log.
+
 ## Purpose
 
 Prepare accurate PR metadata, then commit, push, create, and verify the pull request after
@@ -17,12 +23,12 @@ outside this workflow.
    verification report. Require recorded human approval of the reviewed changes and
    findings that are resolved or explicitly accepted. Verify that review and passing
    validation evidence cover the current change; stop if evidence is stale or incomplete.
-2. Confirm the repository remote, ticket feature branch, target branch, and intended file
+2. Confirm the repository remote, feature branch, target branch, and intended file
    scope. Verify the base exists and the active branch is not the base. Inspect staged,
    unstaged, and untracked files for unrelated changes and secrets. Never stage everything
    indiscriminately or include credentials, generated files, or unrelated work.
-3. Generate `docs/pr-description.md` with the title, summary, delivered changes, verified
-   Jira reference, exact validation results, limitations, and reviewer checklist. Update
+3. Generate `docs/pr-description.md` with the title, summary, delivered changes, source
+   requirement page, exact validation results, limitations, and reviewer checklist. Update
    root `CHANGELOG.md` from actual delivered behavior, preserving existing history.
    Follow the changelog policy in `.github/copilot-instructions.md`, including PR links
    when known and honest Unreleased status. Do not change production code.
@@ -72,5 +78,4 @@ outside this workflow.
 - Never commit, push, or create a PR without explicit approval for that operation.
 - Never merge, enable auto-merge, change branch protections, or grant account permissions.
 - Never represent unexecuted checks as passing.
-- Only include Jira tickets verified on board `EPAM-CAPSTONE-PJ-KK`.
 
